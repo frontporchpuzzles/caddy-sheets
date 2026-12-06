@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pressure Washing Price Calculator (Driveways, Decks, Siding) | Caddy Sheets</title>
+  <meta name="description" content="Free pressure washing price calculator. Enter surfaces, your own square feet per hour, chemicals and costs to price driveways, decks and siding at your margin.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/pressure-washing-price-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Pressure Washing Price Calculator (Driveways, Decks, Siding) | Caddy Sheets">
+  <meta property="og:description" content="Free pressure washing price calculator. Enter surfaces, your own square feet per hour, chemicals and costs to price driveways, decks and siding at your margin.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/pressure-washing-price-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pressure Washing Price Calculator (Driveways, Decks, Siding) | Caddy Sheets">
+  <meta name="twitter:description" content="Free pressure washing price calculator. Enter surfaces, your own square feet per hour, chemicals and costs to price driveways, decks and siding at your margin.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; opacity: 0.95; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid input[type="text"], .grid select { width: 100%; min-width: 0; }
+    .check-row label { flex-direction: row; align-items: center; gap: 8px; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; font-weight: 600; color: var(--gray-800); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .content-section ul { margin: 0 0 12px 22px; color: var(--gray-700); font-size: 0.9375rem; line-height: 1.7; }
+    .content-section li { margin-bottom: 6px; }
+    #rooms-table input[type="checkbox"] { width: 20px; height: 20px; }
+    #rooms-table input[type="text"] { min-width: 90px; }
+    #rooms-table input[type="number"] { min-width: 64px; }
+    #rooms-table select { min-width: 90px; }
+    #rooms-table th small { display: block; font-weight: 400; color: var(--gray-600); }
+    .table-note { margin-top: 8px; }
+    .minutes-cell { font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      #rooms-table th, #rooms-table td { padding: 8px 4px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pressure Washing Price Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/pressure-washing-price-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free pressure washing price calculator. Enter surfaces, your own square feet per hour, chemicals and costs to price driveways, decks and siding at your margin."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I price a pressure washing job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For each surface, divide square feet by your own square-feet-per-hour rate to get hours. Add setup time and any sealing time, multiply by wage plus overhead, add chemicals, water and equipment, supplies and travel, then divide the cost by one minus your target margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What square feet per hour should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use rates you have measured yourself on real jobs. The numbers shown on the page are only example placeholders, and your equipment, method and surface condition change them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I agree with the client before starting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agree the surfaces and square feet, how plants and furniture are handled, where water will run, and photograph any existing damage first. Say that results on some stains cannot be guaranteed."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Pressure washing</nav>
+      <h1>Pressure Washing Price Calculator</h1>
+      <p class="tagline">Price exterior washing jobs surface by surface from your own rates</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+<section class="input-group" aria-labelledby="surfaces-h">
+<h3 id="surfaces-h">1. Surfaces</h3>
+<p class="hint">One row per surface. The sq ft per person-hour boxes start with example rates - replace them with your own measured numbers.</p>
+<div class="table-wrapper">
+<table id="rooms-table">
+<thead><tr><th scope="col">Surface</th><th scope="col">Sq ft</th><th scope="col">Sq ft per person-hour<small>example - use your own</small></th><th scope="col">Chemicals per 100 sq ft ($)</th><th scope="col"><button type="button" id="add-room-btn" class="btn-icon" aria-label="Add surface row">+</button></th></tr></thead>
+<tbody id="rooms-body"></tbody>
+</table>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="setup-h">
+<h3 id="setup-h">2. Job setup and add-ons</h3>
+<div class="grid grid-2">
+<label>Setup + teardown (minutes per job)<input type="number" id="setup" inputmode="decimal" value="30" min="0" step="1" aria-describedby="setup-hint"><span id="setup-hint" class="hint">Default 30 - example - use your own</span></label>
+<label>Water / equipment cost per job ($)<input type="number" id="water" inputmode="decimal" value="0" min="0" step="1" aria-describedby="water-hint"><span id="water-hint" class="hint">Fuel, wear, rental, water - example - use your own</span></label>
+<div class="check-row"><label><input type="checkbox" id="seal-on"> Add deck sealing</label><span class="hint" id="seal-on-hint">Adds time only; put sealer cost in supplies.</span></div>
+<label>Sealing area (sq ft)<input type="number" id="seal-sqft" inputmode="decimal" value="0" min="0" step="1" aria-describedby="seal-sqft-hint"><span id="seal-sqft-hint" class="hint">Square feet to seal</span></label>
+<label>Sealing minutes per 100 sq ft<input type="number" id="seal-min" inputmode="decimal" value="10" min="0" step="1" aria-describedby="seal-min-hint"><span id="seal-min-hint" class="hint">Default 10 - example - use your own</span></label>
+<label>Crew size (1-3)<input type="number" id="crew" inputmode="decimal" value="1" min="1" max="3" step="1" aria-describedby="crew-hint"><span id="crew-hint" class="hint">People on site</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="costs-h">
+<h3 id="costs-h">3. Costs and price</h3>
+<p class="hint">Chemicals are entered per surface above; the supplies box is for anything else.</p>
+<div class="grid grid-2">
+<label>Hourly wage paid per worker ($)<input type="number" id="wage" inputmode="decimal" value="20" min="0" step="0.5" aria-describedby="wage-hint"><span id="wage-hint" class="hint">What you pay each worker per hour - example - use your own</span></label>
+<label>Payroll / overhead on wage (%)<input type="number" id="payroll" inputmode="decimal" value="15" min="0" max="100" step="1" aria-describedby="payroll-hint"><span id="payroll-hint" class="hint">Taxes, insurance, admin on top of wage - example - use your own</span></label>
+<label>Other supplies / consumables per job ($)<input type="number" id="supplies" inputmode="decimal" value="10" min="0" step="1" aria-describedby="supplies-hint"><span id="supplies-hint" class="hint">Products, consumables, wear - example - use your own</span></label>
+<label>Travel per job ($)<input type="number" id="travel" inputmode="decimal" value="5" min="0" step="1" aria-describedby="travel-hint"><span id="travel-hint" class="hint">Fuel and vehicle cost - example - use your own</span></label>
+<label>Target profit margin (% of price)<input type="number" id="margin" inputmode="decimal" value="30" min="0" max="94" step="1" aria-describedby="margin-hint"><span id="margin-hint" class="hint">Your profit as a share of the final price - example - use your own</span></label>
+<label>Minimum job price ($)<input type="number" id="minimum" inputmode="decimal" value="0" min="0" step="1" aria-describedby="minimum-hint"><span id="minimum-hint" class="hint">Floor price even if the calculated price is lower - example - use your own</span></label>
+<label>Round price up to nearest<select id="round-step" aria-describedby="round-step-hint"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select><span id="round-step-hint" class="hint">The final price is rounded up to this step</span></label>
+</div>
+</section>
+
+<section class="results-section" aria-labelledby="results-h">
+<h2 id="results-h">Results</h2>
+<div class="results-grid">
+<div class="result-card">
+<span class="result-label">Person-hours</span>
+<span class="result-value" id="r-hours">-</span>
+<span class="hint">all workers combined</span>
+</div>
+<div class="result-card">
+<span class="result-label">Crew hours on site</span>
+<span class="result-value" id="r-crew">-</span>
+<span class="hint">person-hours / crew</span>
+</div>
+<div class="result-card">
+<span class="result-label">Chemicals</span>
+<span class="result-value" id="r-chem">-</span>
+<span class="hint">sum over surfaces</span>
+</div>
+<div class="result-card">
+<span class="result-label">Job cost</span>
+<span class="result-value" id="r-cost">-</span>
+<span class="hint">includes chemicals</span>
+</div>
+<div class="result-card">
+<span class="result-label">Price at margin</span>
+<span class="result-value" id="r-margin">-</span>
+</div>
+<div class="result-card highlight">
+<span class="result-label">Client price</span>
+<span class="result-value result-price" id="r-price">-</span>
+<span class="result-note" id="minimum-note" aria-live="polite"></span>
+</div>
+<div class="result-card">
+<span class="result-label">Effective price per sq ft</span>
+<span class="result-value" id="r-sqft">-</span>
+<span class="hint">client price / surface sq ft</span>
+</div>
+</div>
+<div class="error-message" id="margin-error" role="alert" aria-live="assertive"></div>
+<button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+</section>
+
+<section class="cta-section" aria-labelledby="cta-h">
+<h3 id="cta-h">Also quoting interior deep cleans?</h3>
+<p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel for Windows, $39) adds a room-by-room walkthrough, a client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+<div class="cta-links"><a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&utm_medium=pressure&utm_campaign=kit" class="btn-primary" target="_blank" rel="noopener">See the kit</a><a href="../" class="cta-secondary">Free deep clean price calculator</a></div>
+</section>
+    </section>
+
+<section class="content-section" aria-label="Pricing guide">
+<section>
+<h2>How the price is built</h2>
+<p>Each surface row has square feet, a square-feet-per-person-hour rate and an optional chemical cost per 100 sq ft. Surface minutes = square feet / rate x 60. Setup and teardown minutes are added once per job, and deck sealing, if switched on, adds sealed square feet / 100 x minutes per 100 sq ft.</p>
+<p>Person-hours = total minutes / 60, and crew hours on site = person-hours / crew size. Chemicals = square feet / 100 x chemical cost, summed. Cost = person-hours x hourly wage x (1 + payroll and overhead %) + chemicals + water and equipment + supplies + travel. Price at margin = cost / (1 - margin). The client price is the higher of that and your minimum, rounded up to the step you choose.</p>
+<p>Example only: a 1,200 sq ft driveway at an example 600 sq ft per person-hour is 2 hours. Add 30 minutes of setup for 2.5 hours. At $18 an hour with 10% overhead that is $49.50. With $12 of water and equipment and $8 travel, the cost is $69.50. At a 40% margin the price is $115.83, which rounds up to $120, or $0.10 per square foot.</p>
+</section>
+<section>
+<h2>Measure your own square feet per hour for each surface</h2>
+<p>The rates on the page (driveway 600, patio 500, deck 300, siding 400, fence 350, other 400) are placeholders to make the page work. They are not measured or recommended rates. Your equipment, nozzle, surface condition and method all change them.</p>
+<ul>
+<li>Time a real job and note the square feet cleaned and the hands-on hours. Do not count driving or lunch.</li>
+<li>Divide square feet by hours for that surface.</li>
+<li>Keep separate numbers for clean surfaces and heavily stained ones.</li>
+<li>Update the rate after every few jobs.</li>
+</ul>
+<p>An optimistic rate can turn a flat-rate job into a loss, so measure it.</p>
+</section>
+<section>
+<h2>Chemicals, water and equipment costs</h2>
+<p>Soft-washing mixes, degreasers and sealers are used by area, so the calculator takes a cost per 100 sq ft on each surface row. Work it out from your own invoices and mixing ratio.</p>
+<p>Water and equipment cost per job is a separate field. Use it for fuel or electricity, nozzle and hose wear, machine servicing or rental, and water if you pay for it. Sealer or stain for decks is a material cost: add it to supplies, because the sealing add-on only counts time.</p>
+<p>None of these are multiplied by payroll overhead. Only labor is.</p>
+</section>
+<section>
+<h2>What to agree before you start</h2>
+<p>Walk the property with the client and agree the scope in writing. Points worth covering:</p>
+<ul>
+<li>Exactly which surfaces and how many square feet are included.</li>
+<li>Plants, lawn and anything the client wants protected, and who moves furniture and planters.</li>
+<li>Where the wash water will run, and any areas to avoid.</li>
+<li>Photos of existing damage, cracks, loose boards or peeling paint before you begin.</li>
+<li>That cleaning can reveal existing damage or uneven color, and that you cannot guarantee a result on every stain.</li>
+<li>Water and power access.</li>
+</ul>
+<p>This page makes no claims about local rules for runoff or chemicals. Check what applies where you work.</p>
+</section>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+  (function () {
+    'use strict';
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var n = parseFloat($(id).value); return isFinite(n) ? n : 0; }
+  function money(x) { return x === null || x === undefined ? 'N/A' : '$' + x.toFixed(2); }
+  function setText(id, t) { $(id).textContent = t; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function opts(list, sel) {
+    return list.map(function (v) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  }
+  function showErrors(msgs) {
+    var el = $('margin-error');
+    if (msgs.length) { el.textContent = msgs.join(' '); el.style.display = 'block'; }
+    else { el.textContent = ''; el.style.display = 'none'; }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+  function wireCopy(getText) {
+    var btn = $('copy-summary-btn');
+    btn.addEventListener('click', function () {
+      var text = getText();
+      function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy summary'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  }
+  function wireLive(ids, fn) {
+    ids.forEach(function (id) { var el = $(id); el.addEventListener('input', fn); el.addEventListener('change', fn); });
+  }
+
+  var SURF = ["Driveway", "Patio", "Deck", "Siding", "Fence", "Other"];
+  var RATES = {"Driveway": 600, "Patio": 500, "Deck": 300, "Siding": 400, "Fence": 350, "Other": 400};
+  var rows = [{ type: 'Driveway', sqft: 800, rate: 600, chem: 0 }, { type: 'Deck', sqft: 200, rate: 300, chem: 0 }];
+  var body = $('rooms-body');
+  var IDS = ['setup','water','seal-on','seal-sqft','seal-min','crew','wage','payroll','supplies','travel','margin','minimum','round-step'];
+  function renderRows() {
+    body.innerHTML = rows.map(function (r, i) {
+      return '<tr>' +
+        '<td><select class="s-type" data-i="' + i + '" aria-label="Surface type, row ' + (i + 1) + '">' + opts(SURF, r.type) + '</select></td>' +
+        '<td><input type="number" class="s-sqft" data-i="' + i + '" min="0" step="10" value="' + r.sqft + '" aria-label="Square feet, row ' + (i + 1) + '"></td>' +
+        '<td><input type="number" class="s-rate" data-i="' + i + '" min="1" step="10" value="' + r.rate + '" aria-label="Square feet per person-hour, row ' + (i + 1) + ' (example default, use your own)"></td>' +
+        '<td><input type="number" class="s-chem" data-i="' + i + '" min="0" step="0.5" value="' + r.chem + '" aria-label="Chemical cost per 100 square feet, row ' + (i + 1) + '"></td>' +
+        '<td><button type="button" class="btn-icon btn-delete" data-i="' + i + '" aria-label="Remove row ' + (i + 1) + '">&times;</button></td></tr>';
+    }).join('');
+  }
+  function readInputs() {
+    return {
+      surfaces: rows.map(function (r) { return { type: r.type, sqft: r.sqft, rate: r.rate, chemPer100: r.chem }; }),
+      setupMin: val('setup'), waterEquipment: val('water'), sealing: $('seal-on').checked, sealSqft: val('seal-sqft'), sealMinPer100: val('seal-min'),
+      crew: val('crew'), wage: val('wage'), payrollPercent: val('payroll'), supplies: val('supplies'), travel: val('travel'),
+      marginPercent: val('margin'), minimumPrice: val('minimum'), roundStep: val('round-step') || 1
+    };
+  }
+  function update() {
+    var r = calculateAll(readInputs());
+    var bad = !!r.inputError;
+    setText('r-hours', bad ? 'N/A' : r.personHours.toFixed(2));
+    setText('r-crew', bad ? 'N/A' : r.crewHours.toFixed(2));
+    setText('r-chem', money(r.chemicals));
+    setText('r-cost', bad ? 'N/A' : money(r.cost));
+    setText('r-margin', bad ? 'N/A' : money(r.priceAtMargin));
+    setText('r-price', bad ? 'N/A' : money(r.clientPrice));
+    setText('r-sqft', (bad || r.pricePerSqft === null) ? 'N/A' : '$' + r.pricePerSqft.toFixed(3));
+    setText('minimum-note', (!bad && r.minimumApplied) ? '(minimum price applied)' : '');
+    var msgs = [];
+    if (r.inputError) msgs.push(r.inputError);
+    if (r.marginError) msgs.push(r.marginError + '.');
+    showErrors(msgs);
+  }
+  function onRow(e) {
+    var t = e.target, i = parseInt(t.getAttribute('data-i'), 10);
+    if (isNaN(i) || !rows[i]) return;
+    if (t.classList.contains('s-type')) {
+      rows[i].type = t.value; rows[i].rate = RATES[t.value] || 400;
+      var rateEl = body.querySelectorAll('.s-rate')[i]; if (rateEl) rateEl.value = rows[i].rate;
+    }
+    else if (t.classList.contains('s-sqft')) rows[i].sqft = Math.max(0, parseFloat(t.value) || 0);
+    else if (t.classList.contains('s-rate')) rows[i].rate = Math.max(0, parseFloat(t.value) || 0);
+    else if (t.classList.contains('s-chem')) rows[i].chem = Math.max(0, parseFloat(t.value) || 0);
+    update();
+  }
+  body.addEventListener('input', onRow);
+  body.addEventListener('change', onRow);
+  body.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.classList.contains('btn-delete')) { rows.splice(parseInt(t.getAttribute('data-i'), 10), 1); renderRows(); update(); }
+  });
+  $('add-room-btn').addEventListener('click', function () { rows.push({ type: 'Patio', sqft: 100, rate: RATES.Patio, chem: 0 }); renderRows(); update(); });
+  wireLive(IDS, update);
+  wireCopy(function () { var i = readInputs(); return generateSummary(i, calculateAll(i)); });
+  renderRows();
+  update();
+
+  })();
+  </script>
+</body>
+</html>

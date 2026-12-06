@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Cleaning Bid Calculator (Monthly Janitorial Price) | Caddy Sheets</title>
+  <meta name="description" content="Free office cleaning bid calculator. Enter square feet, your own production rate, restrooms, visits and costs for a monthly janitorial bid and price per visit.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/office-cleaning-bid-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Office Cleaning Bid Calculator (Monthly Janitorial Price) | Caddy Sheets">
+  <meta property="og:description" content="Free office cleaning bid calculator. Enter square feet, your own production rate, restrooms, visits and costs for a monthly janitorial bid and price per visit.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/office-cleaning-bid-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Office Cleaning Bid Calculator (Monthly Janitorial Price) | Caddy Sheets">
+  <meta name="twitter:description" content="Free office cleaning bid calculator. Enter square feet, your own production rate, restrooms, visits and costs for a monthly janitorial bid and price per visit.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; opacity: 0.95; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid input[type="text"], .grid select { width: 100%; min-width: 0; }
+    .check-row label { flex-direction: row; align-items: center; gap: 8px; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; font-weight: 600; color: var(--gray-800); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .content-section ul { margin: 0 0 12px 22px; color: var(--gray-700); font-size: 0.9375rem; line-height: 1.7; }
+    .content-section li { margin-bottom: 6px; }
+    #rooms-table input[type="checkbox"] { width: 20px; height: 20px; }
+    #rooms-table input[type="text"] { min-width: 90px; }
+    #rooms-table input[type="number"] { min-width: 64px; }
+    #rooms-table select { min-width: 90px; }
+    #rooms-table th small { display: block; font-weight: 400; color: var(--gray-600); }
+    .table-note { margin-top: 8px; }
+    .minutes-cell { font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      #rooms-table th, #rooms-table td { padding: 8px 4px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Office Cleaning Bid Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/office-cleaning-bid-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free office cleaning bid calculator. Enter square feet, your own production rate, restrooms, visits and costs for a monthly janitorial bid and price per visit."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate an office cleaning bid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the cleanable square feet by your own production rate to get floor hours, add minutes for each restroom and kitchen, multiply by visits per month, apply your wage and overhead, add supplies and travel per visit, then divide the cost by one minus your target margin. The calculator does each step live."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What production rate should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use one you have measured yourself. Time a real clean of a building of known size, remove the restroom and kitchen time, and divide square feet by person-hours. The 2,500 shown on the page is only an example placeholder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I ask before bidding on an office?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask about visit frequency and hours, who supplies consumables, trash handling, keys and alarm access, off-limit rooms, floor types, and contract length and notice. Each answer can change the minutes or the costs in your bid."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Office cleaning bid</nav>
+      <h1>Office Cleaning Bid Calculator</h1>
+      <p class="tagline">Build a monthly janitorial bid from your own production rate and costs</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+<section class="input-group" aria-labelledby="space-h">
+<h3 id="space-h">1. The space</h3>
+<p class="hint">Enter the cleanable area and your own measured production rate.</p>
+<div class="grid grid-2">
+<label>Cleanable square feet<input type="number" id="sqft" inputmode="decimal" value="5000" min="0" step="50" aria-describedby="sqft-hint"><span id="sqft-hint" class="hint"></span></label>
+<label>Production rate (sq ft per person-hour)<input type="number" id="rate" inputmode="decimal" value="2500" min="1" step="50" aria-describedby="rate-hint"><span id="rate-hint" class="hint">Example only - replace with your own measured rate</span></label>
+<label>Restrooms (count)<input type="number" id="restrooms" inputmode="decimal" value="2" min="0" step="1" aria-describedby="restrooms-hint"><span id="restrooms-hint" class="hint"></span></label>
+<label>Minutes per restroom<input type="number" id="restroom-min" inputmode="decimal" value="15" min="0" step="1" aria-describedby="restroom-min-hint"><span id="restroom-min-hint" class="hint">Default 15 - example - use your own</span></label>
+<label>Kitchens / break rooms (count)<input type="number" id="kitchens" inputmode="decimal" value="1" min="0" step="1" aria-describedby="kitchens-hint"><span id="kitchens-hint" class="hint"></span></label>
+<label>Minutes per kitchen / break room<input type="number" id="kitchen-min" inputmode="decimal" value="15" min="0" step="1" aria-describedby="kitchen-min-hint"><span id="kitchen-min-hint" class="hint">Default 15 - example - use your own</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="schedule-h">
+<h3 id="schedule-h">2. Schedule</h3>
+<div class="grid grid-2">
+<label>Visits per week (1-7)<input type="number" id="visits" inputmode="decimal" value="5" min="1" max="7" step="1" aria-describedby="visits-hint"><span id="visits-hint" class="hint"></span></label>
+<label>Weeks per month<input type="number" id="weeks" inputmode="decimal" value="4.33" min="0" step="0.01" aria-describedby="weeks-hint"><span id="weeks-hint" class="hint">52 weeks / 12 months = 4.33; editable</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="costs-h">
+<h3 id="costs-h">3. Costs and price</h3>
+<p class="hint">Supplies and travel are per visit. The minimum is a monthly price.</p>
+<div class="grid grid-2">
+<label>Hourly wage paid per worker ($)<input type="number" id="wage" inputmode="decimal" value="20" min="0" step="0.5" aria-describedby="wage-hint"><span id="wage-hint" class="hint">What you pay each worker per hour - example - use your own</span></label>
+<label>Payroll / overhead on wage (%)<input type="number" id="payroll" inputmode="decimal" value="15" min="0" max="100" step="1" aria-describedby="payroll-hint"><span id="payroll-hint" class="hint">Taxes, insurance, admin on top of wage - example - use your own</span></label>
+<label>Supplies / chemicals per visit ($)<input type="number" id="supplies" inputmode="decimal" value="5" min="0" step="1" aria-describedby="supplies-hint"><span id="supplies-hint" class="hint">Products, consumables, wear - example - use your own</span></label>
+<label>Travel per visit ($)<input type="number" id="travel" inputmode="decimal" value="5" min="0" step="1" aria-describedby="travel-hint"><span id="travel-hint" class="hint">Fuel and vehicle cost - example - use your own</span></label>
+<label>Target profit margin (% of price)<input type="number" id="margin" inputmode="decimal" value="30" min="0" max="94" step="1" aria-describedby="margin-hint"><span id="margin-hint" class="hint">Your profit as a share of the final price - example - use your own</span></label>
+<label>Minimum monthly price ($)<input type="number" id="minimum" inputmode="decimal" value="0" min="0" step="1" aria-describedby="minimum-hint"><span id="minimum-hint" class="hint">Floor price even if the calculated price is lower - example - use your own</span></label>
+<label>Round price up to nearest<select id="round-step" aria-describedby="round-step-hint"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select><span id="round-step-hint" class="hint">The final price is rounded up to this step</span></label>
+</div>
+</section>
+
+<section class="results-section" aria-labelledby="results-h">
+<h2 id="results-h">Results</h2>
+<div class="results-grid">
+<div class="result-card">
+<span class="result-label">Person-hours per visit</span>
+<span class="result-value" id="r-hours-visit">-</span>
+</div>
+<div class="result-card">
+<span class="result-label">Visits per month</span>
+<span class="result-value" id="r-visits">-</span>
+<span class="hint">visits/week x weeks/month</span>
+</div>
+<div class="result-card">
+<span class="result-label">Person-hours per month</span>
+<span class="result-value" id="r-hours-month">-</span>
+</div>
+<div class="result-card">
+<span class="result-label">Monthly cost</span>
+<span class="result-value" id="r-cost">-</span>
+</div>
+<div class="result-card">
+<span class="result-label">Monthly bid at margin</span>
+<span class="result-value" id="r-margin">-</span>
+</div>
+<div class="result-card highlight">
+<span class="result-label">Monthly price</span>
+<span class="result-value result-price" id="r-price">-</span>
+<span class="result-note" id="minimum-note" aria-live="polite"></span>
+</div>
+<div class="result-card">
+<span class="result-label">Price per visit</span>
+<span class="result-value" id="r-visit-price">-</span>
+<span class="hint">monthly price / visits</span>
+</div>
+<div class="result-card">
+<span class="result-label">Price per sq ft per month</span>
+<span class="result-value" id="r-sqft">-</span>
+<span class="hint">from your own numbers</span>
+</div>
+</div>
+<div class="error-message" id="margin-error" role="alert" aria-live="assertive"></div>
+<button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+</section>
+
+<section class="cta-section" aria-labelledby="cta-h">
+<h3 id="cta-h">Need residential deep-clean quotes too?</h3>
+<p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel for Windows, $39) adds a room-by-room walkthrough, a client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+<div class="cta-links"><a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&utm_medium=office&utm_campaign=kit" class="btn-primary" target="_blank" rel="noopener">See the kit</a><a href="../" class="cta-secondary">Free deep clean price calculator</a></div>
+</section>
+    </section>
+
+<section class="content-section" aria-label="Pricing guide">
+<section>
+<h2>How the bid is calculated</h2>
+<p>An office bid starts with time. Cleanable square feet divided by your production rate (square feet one person cleans per hour) gives hours of floor and surface work per visit. Restrooms and kitchens or break rooms are added on top as a count times minutes each, because they take far longer per square foot than open floor.</p>
+<p>Visits per month = visits per week x weeks per month. The default of 4.33 is 52 weeks divided by 12 months; change it if your contract works differently. Person-hours per month = hours per visit x visits per month. Monthly cost = monthly hours x hourly wage x (1 + payroll and overhead %) + (supplies + travel per visit) x visits per month.</p>
+<p>The bid at margin is monthly cost / (1 - margin). The monthly price is the higher of that and your minimum monthly price, rounded up to the step you choose. Price per visit is the monthly price divided by visits, and price per square foot per month is the monthly price divided by square feet. Those last two come only from your inputs. They are outputs to check your bid, not rates to compare with anyone else.</p>
+<p>Example only: 5,000 sq ft at an example rate of 2,500 sq ft per person-hour is 2 hours. Two restrooms and one break room at 15 minutes each add 45 minutes, so 2.75 hours per visit. Five visits a week for four weeks is 20 visits and 55 hours. At $18 an hour with 10% overhead that is $1,089 of labor, plus $9 of supplies and travel per visit ($180), for a cost of $1,269. At a 40% margin the monthly price is $2,115, or $105.75 per visit.</p>
+</section>
+<section>
+<h2>Measuring your own production rate</h2>
+<p>The 2,500 in the calculator is a placeholder so the page works on first load. It is not a measured or recommended rate. Replace it with your own, because the number you use drives the whole bid.</p>
+<ul>
+<li>Time a real clean of a building whose cleanable area you know. Start the clock at the door and stop when the last task is done.</li>
+<li>Subtract restroom and kitchen time, which the calculator adds separately.</li>
+<li>Divide square feet by person-hours of floor and surface work. That is your rate for that kind of space.</li>
+<li>Repeat in two or three buildings. Open-plan floors, many small private offices, heavy furniture and carpet versus hard floors can all change the rate.</li>
+</ul>
+<p>After the first month of a new contract, compare your logged hours with the bid and adjust the rate.</p>
+</section>
+<section>
+<h2>Restrooms, break rooms and extras that square footage misses</h2>
+<p>Two offices of equal size can need very different time if one has a single restroom and the other has six. That is why fixtures are counted separately. Enter your own timed minutes, not the defaults.</p>
+<p>Other items that a square-foot figure hides: glass doors and partitions, entry mats, high dusting, trash and recycling collection points, and periodic floor care. Quote work that does not happen every visit as a separate line.</p>
+</section>
+<section>
+<h2>Walkthrough questions to ask before bidding</h2>
+<p>Walk the building before you commit to a number. Questions worth asking:</p>
+<ul>
+<li>How many days a week, and at what hours? Is evening or overnight access needed?</li>
+<li>Who supplies paper goods, soap and trash bags, and are those costs in your bid?</li>
+<li>How is trash handled and where does it go?</li>
+<li>Keys, fobs and alarm codes: who issues them and what happens if one is lost?</li>
+<li>Are any rooms off limits, such as server rooms or private offices?</li>
+<li>What floor types are there, and is any floor care expected?</li>
+<li>How long is the contract, and how much notice does either side give to end it?</li>
+</ul>
+</section>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+  (function () {
+    'use strict';
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var n = parseFloat($(id).value); return isFinite(n) ? n : 0; }
+  function money(x) { return x === null || x === undefined ? 'N/A' : '$' + x.toFixed(2); }
+  function setText(id, t) { $(id).textContent = t; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function opts(list, sel) {
+    return list.map(function (v) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  }
+  function showErrors(msgs) {
+    var el = $('margin-error');
+    if (msgs.length) { el.textContent = msgs.join(' '); el.style.display = 'block'; }
+    else { el.textContent = ''; el.style.display = 'none'; }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+  function wireCopy(getText) {
+    var btn = $('copy-summary-btn');
+    btn.addEventListener('click', function () {
+      var text = getText();
+      function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy summary'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  }
+  function wireLive(ids, fn) {
+    ids.forEach(function (id) { var el = $(id); el.addEventListener('input', fn); el.addEventListener('change', fn); });
+  }
+
+  var IDS = ['sqft','rate','restrooms','restroom-min','kitchens','kitchen-min','visits','weeks','wage','payroll','supplies','travel','margin','minimum','round-step'];
+  function readInputs() {
+    return {
+      sqft: val('sqft'), rate: val('rate'), restrooms: val('restrooms'), restroomMin: val('restroom-min'),
+      kitchens: val('kitchens'), kitchenMin: val('kitchen-min'), visitsPerWeek: val('visits'), weeksPerMonth: val('weeks'),
+      wage: val('wage'), payrollPercent: val('payroll'), suppliesPerVisit: val('supplies'), travelPerVisit: val('travel'),
+      marginPercent: val('margin'), minimumMonthly: val('minimum'), roundStep: val('round-step') || 1
+    };
+  }
+  function update() {
+    var r = calculateAll(readInputs());
+    var bad = !!r.inputError;
+    setText('r-hours-visit', bad ? 'N/A' : r.hoursPerVisit.toFixed(2));
+    setText('r-hours-month', bad ? 'N/A' : r.hoursPerMonth.toFixed(2));
+    setText('r-visits', r.visitsPerMonth.toFixed(2));
+    setText('r-cost', bad ? 'N/A' : money(r.monthlyCost));
+    setText('r-margin', bad ? 'N/A' : money(r.priceAtMargin));
+    setText('r-price', bad ? 'N/A' : money(r.monthlyPrice));
+    setText('r-visit-price', bad ? 'N/A' : money(r.pricePerVisit));
+    setText('r-sqft', (bad || r.pricePerSqftMonth === null) ? 'N/A' : '$' + r.pricePerSqftMonth.toFixed(3));
+    setText('minimum-note', (!bad && r.minimumApplied) ? '(minimum monthly price applied)' : '');
+    var msgs = [];
+    if (r.inputError) msgs.push(r.inputError);
+    if (r.marginError) msgs.push(r.marginError + '.');
+    showErrors(msgs);
+  }
+  wireLive(IDS, update);
+  wireCopy(function () { var i = readInputs(); return generateSummary(i, calculateAll(i)); });
+  update();
+
+  })();
+  </script>
+</body>
+</html>

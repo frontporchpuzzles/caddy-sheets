@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleaning Job Price Calculator (Deep Clean &amp; Move-Out) | Caddy Sheets</title>
+  <meta name="description" content="Free browser-based calculator for residential cleaning businesses to price deep cleans and move-out cleans from labor hours. No market rates built in—enter your own wage, costs, and margin.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/">
+  <meta property="og:title" content="Cleaning Job Price Calculator (Deep Clean &amp; Move-Out) | Caddy Sheets">
+  <meta property="og:description" content="Free browser-based calculator for residential cleaning businesses to price deep cleans and move-out cleans from labor hours.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cleaning Job Price Calculator (Deep Clean &amp; Move-Out) | Caddy Sheets">
+  <meta name="twitter:description" content="Free browser-based calculator for residential cleaning businesses to price deep cleans and move-out cleans from labor hours.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .more-tools { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--gray-200); }
+    .more-tools h2 { font-size: 1.25rem; font-weight: 600; color: var(--teal); margin-bottom: 12px; }
+    .more-tools ul { margin-left: 20px; font-size: 0.9375rem; line-height: 1.8; }
+    .more-tools a { color: var(--teal); font-weight: 600; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cleaning Job Price Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free browser-based calculator for residential cleaning businesses to price deep cleans and move-out cleans from labor hours."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why price by labor hours instead of square feet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Square-foot pricing is simpler to calculate, but it treats a lightly soiled 2,000 sq ft home the same as a heavily soiled one. Labor-hour pricing accounts for room condition, size, and the specific add-ons each job needs. You walk the home, estimate minutes per room, and the calculator turns those hours into a price that covers your costs and target margin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I price a move-out or neglected home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Walk the home first. Use the condition multipliers (Heavy or Neglected) for rooms that need extra work. Set a minimum job price so you don't undercharge on small but difficult jobs. Be explicit about what is not included—typically things like mold remediation, heavy stain removal, or cleaning inside appliances that aren't checked as add-ons."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if the client asks for extra work on the day of the clean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Price the additional work before you do it. Use the add-ons section or add a custom room row, show the client the new total, and get a clear yes before proceeding. The calculator updates live so you can give them the revised price on the spot."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Cleaning Job Price Calculator</h1>
+      <p class="tagline">Deep Clean &amp; Move-Out Pricing from Labor Hours</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+
+      <!-- Rooms -->
+      <section class="input-group" aria-labelledby="rooms-heading">
+        <h3 id="rooms-heading">1. Rooms</h3>
+        <p class="hint">Add one row per room type. Adjust size, condition, and count. Base minutes editable in Advanced.</p>
+        <div class="table-wrapper">
+          <table id="rooms-table">
+            <thead>
+              <tr>
+                <th scope="col">Room Type</th>
+                <th scope="col">Size</th>
+                <th scope="col">Condition</th>
+                <th scope="col">Count</th>
+                <th scope="col">Est. Minutes</th>
+                <th scope="col"><button type="button" id="add-room-btn" class="btn-icon" aria-label="Add room row">+</button></th>
+              </tr>
+            </thead>
+            <tbody id="rooms-body">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Add-ons -->
+      <section class="input-group" aria-labelledby="addons-heading">
+        <h3 id="addons-heading">2. Add-ons</h3>
+        <p class="hint">Check the box to include. Adjust minutes and count as needed.</p>
+        <div id="addons-list"></div>
+      </section>
+
+      <!-- Crew & Costs -->
+      <section class="input-group" aria-labelledby="crew-heading">
+        <h3 id="crew-heading">3. Crew &amp; Costs</h3>
+        <div class="grid grid-2">
+          <label>
+            Crew Size (1-4)
+            <input type="number" id="crew-size" min="1" max="4" value="2" aria-describedby="crew-size-hint">
+            <span id="crew-size-hint" class="hint">Number of cleaners on site</span>
+          </label>
+          <label>
+            Hourly Wage per Cleaner ($)
+            <input type="number" id="wage" min="0" step="0.5" value="20" aria-describedby="wage-hint">
+            <span id="wage-hint" class="hint">What you pay each cleaner per hour - example: use your own</span>
+          </label>
+          <label>
+            Payroll / Overhead (%)
+            <input type="number" id="payroll" min="0" max="100" step="1" value="15" aria-describedby="payroll-hint">
+            <span id="payroll-hint" class="hint">Taxes, insurance, admin on top of wage - example: use your own</span>
+          </label>
+          <label>
+            Supplies per Job ($)
+            <input type="number" id="supplies" min="0" step="1" value="10" aria-describedby="supplies-hint">
+            <span id="supplies-hint" class="hint">Cleaning products, equipment wear - example: use your own</span>
+          </label>
+          <label>
+            Travel per Job ($)
+            <input type="number" id="travel" min="0" step="1" value="5" aria-describedby="travel-hint">
+            <span id="travel-hint" class="hint">Fuel, vehicle cost per job - example: use your own</span>
+          </label>
+          <label>
+            Target Profit Margin (%)
+            <input type="number" id="margin" min="0" max="94" step="1" value="30" aria-describedby="margin-hint">
+            <span id="margin-hint" class="hint">Your profit as % of final price - example: use your own</span>
+          </label>
+          <label>
+            Minimum Job Price ($)
+            <input type="number" id="minimum-price" min="0" step="1" value="0" aria-describedby="minimum-hint">
+            <span id="minimum-hint" class="hint">Floor price even if calculated price is lower - example: use your own</span>
+          </label>
+          <label>
+            Round Up to Nearest ($)
+            <select id="round-step" aria-describedby="round-hint">
+              <option value="1">$1</option>
+              <option value="5" selected>$5</option>
+              <option value="10">$10</option>
+            </select>
+            <span id="round-hint" class="hint">Final price rounds up to this increment</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Advanced: Base Minutes -->
+      <section class="input-group advanced" aria-labelledby="advanced-heading">
+        <h3 id="advanced-heading">Advanced: Base Minutes per Room Type <span class="hint">(editable defaults)</span></h3>
+        <p class="hint">Adjust the base minutes for each room type. These are multiplied by size and condition.</p>
+        <div class="grid grid-4" id="base-minutes-grid"></div>
+      </section>
+
+      <!-- Results -->
+      <section class="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">Total Person-Hours</span>
+            <span class="result-value" id="result-person-hours">0.00</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Crew-Clock Hours on Site</span>
+            <span class="result-value" id="result-crew-hours">0.00</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Job Cost</span>
+            <span class="result-value" id="result-cost">$0.00</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Price at Margin</span>
+            <span class="result-value" id="result-price-margin">$0.00</span>
+          </div>
+          <div class="result-card highlight">
+            <span class="result-label">Client Price</span>
+            <span class="result-value result-price" id="result-client-price">$0.00</span>
+            <span class="result-note" id="minimum-note" aria-live="polite"></span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Effective Hourly Revenue</span>
+            <span class="result-value" id="result-effective-hourly">$0.00</span>
+            <span class="hint">per person-hour</span>
+          </div>
+        </div>
+        <div class="error-message" id="margin-error" role="alert" aria-live="assertive"></div>
+        <button type="button" id="copy-summary-btn" class="btn-secondary">Copy Summary</button>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <h3 id="cta-heading">Need the walkthrough, client scope and change approvals too?</h3>
+        <p>The spreadsheet kit adds a printable room-by-room walkthrough, a client-facing scope with a Not included list, a day-of change approval sheet and an estimate-vs-actual log. Works in Microsoft Excel for Windows. $39.</p>
+        <a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&utm_medium=calculator&utm_campaign=kit" class="btn-primary" target="_blank" rel="noopener">See the Kit</a>
+      </section>
+    </section>
+
+    <!-- Educational Content -->
+    <section class="content-section" aria-labelledby="content-heading">
+      <h2 id="content-heading">Pricing guide</h2>
+      
+      <section>
+        <h3>How this calculator prices a clean</h3>
+        <p>The calculator starts with the time each room takes. You pick a room type (Kitchen, Bathroom, Bedroom, etc.), its size (Small, Medium, Large), and its condition (Light, Normal, Heavy, Neglected). Each choice has a multiplier that adjusts the base minutes for that room type. For example, a Medium Normal Kitchen starts at 60 minutes. A Large Heavy Kitchen becomes 60 x 1.3 x 1.5 = 117 minutes.</p>
+        <p>Add-ons work the same way: check the ones that apply, set how many (windows, blinds), and the minutes add to the total. The sum of all room minutes and add-on minutes gives you total person-minutes. Divide by 60 for person-hours.</p>
+        <p>Crew-clock hours on site is person-hours divided by crew size. If one person works 3 hours, that is 3 person-hours. If two people work together for 1.5 hours, that is still 3 person-hours but only 1.5 crew-clock hours.</p>
+        <p>Job cost = person-hours x hourly wage x (1 + payroll/overhead %) + supplies + travel. This is what the job costs you before profit.</p>
+        <p>Price at margin = cost / (1 - margin %). If your cost is $100 and you want a 30 % margin, the price is $100 / 0.7 = $142.86. Margin must stay below 95 % or the math breaks.</p>
+        <p>Client price = the higher of price at margin and your minimum job price, rounded up to the nearest dollar increment you choose. If the minimum applies, a neutral note appears.</p>
+        <p>Effective hourly revenue = client price / person-hours. This tells you what you are really earning per hour of labor on the job.</p>
+      </section>
+
+      <section>
+        <h3>Why price by labor hours instead of square feet</h3>
+        <p>Square-foot pricing is simpler: measure the home, multiply by a rate, done. But it treats a lightly soiled 2,000 sq ft home the same as a heavily soiled one. It also does not account for the mix of rooms—kitchens and bathrooms take more time per square foot than bedrooms.</p>
+        <p>Labor-hour pricing asks you to walk the home (or review photos) and estimate minutes per room. The condition multipliers (Light, Normal, Heavy, Neglected) capture the actual work. A neglected bathroom at 2x the base minutes prices very differently from a light one. Add-ons let you itemize extras like inside oven or baseboards so nothing gets missed.</p>
+        <p>The trade-off: hour-based pricing takes a little more upfront estimation. But it protects you on the jobs where condition drives the work, and it gives you a clear breakdown you can show a client if they ask.</p>
+      </section>
+
+      <section>
+        <h3>Pricing a move-out or neglected home</h3>
+        <p>Move-out and neglected homes need a walkthrough first. Photos help, but seeing the home in person is best. Use the condition multipliers honestly: Heavy for significant buildup, Neglected for hoarding-level or long-vacant situations. Those multipliers can push a single room's time well above the base.</p>
+        <p>Set a minimum job price. A small neglected apartment might only calculate to $120, but if your minimum is $250, the calculator applies the floor and tells you so. This prevents undercharging on jobs that are small in square feet but large in labor.</p>
+        <p>Be explicit about what is not included. Typical exclusions: mold remediation, heavy stain removal (pet urine, set-in grease), cleaning inside appliances not checked as add-ons, window exteriors, carpet shampooing, and repair work. Put these in your scope document so the client knows the boundary.</p>
+      </section>
+
+      <section>
+        <h3>Handling add-ons the client asks for on the day</h3>
+        <p>It happens: the client points at the blinds or the inside of the fridge and asks, "Can you do this too?" Price it before you do it. Open the calculator, check the add-on (or add a custom row), and the new total appears instantly. Show the client the revised price and get a clear yes—verbal is fine, written is better.</p>
+        <p>If the add-on pushes the job past your minimum or changes the crew hours significantly, the calculator reflects that. You are not guessing; you are showing the math. This keeps the relationship professional and protects your margin.</p>
+      </section>
+    </section>
+
+    <section class="more-tools" aria-labelledby="more-tools-heading">
+      <h2 id="more-tools-heading">More free calculators</h2>
+      <ul>
+        <li><a href="airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a></li>
+        <li><a href="carpet-cleaning-price-calculator/">Carpet cleaning</a></li>
+        <li><a href="office-cleaning-bid-calculator/">Office cleaning bids</a></li>
+        <li><a href="pressure-washing-price-calculator/">Pressure washing</a></li>
+        <li><a href="recurring-house-cleaning-price-calculator/">Recurring house cleaning</a></li>
+        <li><a href="window-cleaning-price-calculator/">Window cleaning</a></li>
+      </ul>
+      <p>Free printables</p>
+      <ul>
+        <li><a href="move-out-cleaning-checklist/">Move-out cleaning checklist (free printable)</a></li>
+        <li><a href="cleaning-scope-of-work-template/">Cleaning scope of work template (free printable)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+    // Initialize the calculator UI
+    document.addEventListener("DOMContentLoaded", function() {
+      const ROOM_TYPES = [
+        "Kitchen", "Bathroom", "Bedroom", "Living room",
+        "Dining room", "Hallway/stairs", "Laundry", "Other"
+      ];
+      const SIZES = ["Small", "Medium", "Large"];
+      const CONDITIONS = ["Light", "Normal", "Heavy", "Neglected"];
+
+      // State
+      let rooms = [];
+      let addons = {};
+      let roomBaseMinutes = { ...DEFAULT_ROOM_BASE_MINUTES };
+
+      // DOM elements
+      const roomsBody = document.getElementById("rooms-body");
+      const addonsList = document.getElementById("addons-list");
+      const baseMinutesGrid = document.getElementById("base-minutes-grid");
+      const addRoomBtn = document.getElementById("add-room-btn");
+      const copySummaryBtn = document.getElementById("copy-summary-btn");
+      const marginErrorEl = document.getElementById("margin-error");
+      const minimumNoteEl = document.getElementById("minimum-note");
+
+      // Result elements
+      const resultPersonHours = document.getElementById("result-person-hours");
+      const resultCrewHours = document.getElementById("result-crew-hours");
+      const resultCost = document.getElementById("result-cost");
+      const resultPriceMargin = document.getElementById("result-price-margin");
+      const resultClientPrice = document.getElementById("result-client-price");
+      const resultEffectiveHourly = document.getElementById("result-effective-hourly");
+
+      // Input elements
+      const crewSizeEl = document.getElementById("crew-size");
+      const wageEl = document.getElementById("wage");
+      const payrollEl = document.getElementById("payroll");
+      const suppliesEl = document.getElementById("supplies");
+      const travelEl = document.getElementById("travel");
+      const marginEl = document.getElementById("margin");
+      const minimumPriceEl = document.getElementById("minimum-price");
+      const roundStepEl = document.getElementById("round-step");
+
+      // Initialize addons state
+      function initAddons() {
+        for (const [name, minutes] of Object.entries(DEFAULT_ADDONS)) {
+          const isCountable = name === "Interior windows" || name === "Blinds";
+          addons[name] = {
+            enabled: false,
+            minutes: minutes,
+            count: 1
+          };
+        }
+      }
+
+      // Render functions
+      function renderRooms() {
+        roomsBody.innerHTML = "";
+        rooms.forEach((room, index) => {
+          const row = document.createElement("tr");
+          const typeOptions = ROOM_TYPES.map(t => "<option value=\"" + t + "\" " + (room.type === t ? "selected" : "") + ">" + t + "</option>").join("");
+          const sizeOptions = SIZES.map(s => "<option value=\"" + s + "\" " + (room.size === s ? "selected" : "") + ">" + s + "</option>").join("");
+          const conditionOptions = CONDITIONS.map(c => "<option value=\"" + c + "\" " + (room.condition === c ? "selected" : "") + ">" + c + "</option>").join("");
+          row.innerHTML = 
+            "<td>" +
+              "<select aria-label=\"Room type\" data-index=\"" + index + "\" class=\"room-type\">" + typeOptions + "</select>" +
+            "</td>" +
+            "<td>" +
+              "<select aria-label=\"Size\" data-index=\"" + index + "\" class=\"room-size\">" + sizeOptions + "</select>" +
+            "</td>" +
+            "<td>" +
+              "<select aria-label=\"Condition\" data-index=\"" + index + "\" class=\"room-condition\">" + conditionOptions + "</select>" +
+            "</td>" +
+            "<td>" +
+              "<input type=\"number\" min=\"1\" max=\"20\" value=\"" + room.count + "\" aria-label=\"Count\" data-index=\"" + index + "\" class=\"room-count\" style=\"width: 60px;\">" +
+            "</td>" +
+            "<td class=\"room-minutes\">" + calculateRoomMinutes(room).toFixed(0) + "</td>" +
+            "<td>" +
+              "<button type=\"button\" class=\"btn-icon btn-delete\" data-index=\"" + index + "\" aria-label=\"Remove room\">&times;</button>" +
+            "</td>";
+          roomsBody.appendChild(row);
+        });
+        // Add event listeners
+        roomsBody.querySelectorAll(".room-type, .room-size, .room-condition, .room-count").forEach(el => {
+          el.addEventListener("change", handleRoomChange);
+        });
+        roomsBody.querySelectorAll(".btn-delete").forEach(btn => {
+          btn.addEventListener("click", handleRoomDelete);
+        });
+      }
+
+      function calculateRoomMinutes(room) {
+        const base = roomBaseMinutes[room.type] || 0;
+        const sizeMult = SIZE_MULTIPLIERS[room.size] || 1.0;
+        const conditionMult = CONDITION_MULTIPLIERS[room.condition] || 1.0;
+        return base * sizeMult * conditionMult * room.count;
+      }
+
+      function renderAddons() {
+        addonsList.innerHTML = "";
+        for (const [name, addon] of Object.entries(addons)) {
+          const isCountable = name === "Interior windows" || name === "Blinds";
+          const div = document.createElement("div");
+          div.className = "addon-row";
+          div.innerHTML = 
+            "<label class=\"addon-label\">" +
+              "<input type=\"checkbox\" data-name=\"" + name + "\" class=\"addon-enabled\" " + (addon.enabled ? "checked" : "") + " aria-label=\"Include " + name + "\">" +
+              "<span>" + name + "</span>" +
+            "</label>" +
+            "<div class=\"addon-controls\">" +
+              "<label>" +
+                "Minutes" +
+                "<input type=\"number\" min=\"0\" step=\"1\" value=\"" + addon.minutes + "\" data-name=\"" + name + "\" class=\"addon-minutes\" aria-label=\"Minutes for " + name + "\" style=\"width: 70px;\">" +
+              "</label>" +
+              (isCountable ? 
+                "<label>" +
+                  "Count" +
+                  "<input type=\"number\" min=\"1\" max=\"50\" value=\"" + addon.count + "\" data-name=\"" + name + "\" class=\"addon-count\" aria-label=\"Count for " + name + "\" style=\"width: 70px;\">" +
+                "</label>" : "") +
+            "</div>";
+          addonsList.appendChild(div);
+        }
+        addonsList.querySelectorAll(".addon-enabled, .addon-minutes, .addon-count").forEach(el => {
+          el.addEventListener("change", handleAddonChange);
+        });
+      }
+
+      function renderBaseMinutes() {
+        baseMinutesGrid.innerHTML = "";
+        for (const [type, minutes] of Object.entries(roomBaseMinutes)) {
+          const div = document.createElement("div");
+          div.className = "base-minute-input";
+          div.innerHTML = 
+            "<label>" +
+              type +
+              "<input type=\"number\" min=\"0\" max=\"300\" step=\"1\" value=\"" + minutes + "\" data-type=\"" + type + "\" class=\"base-minute\" aria-label=\"Base minutes for " + type + "\" style=\"width: 80px;\">" +
+            "</label>";
+          baseMinutesGrid.appendChild(div);
+        }
+        baseMinutesGrid.querySelectorAll(".base-minute").forEach(el => {
+          el.addEventListener("change", handleBaseMinuteChange);
+        });
+      }
+
+      function getInputs() {
+        return {
+          rooms: rooms.map(r => ({ ...r })),
+          addons: { ...addons },
+          crewSize: Number(crewSizeEl.value) || 1,
+          wage: Number(wageEl.value) || 0,
+          payrollPercent: Number(payrollEl.value) || 0,
+          supplies: Number(suppliesEl.value) || 0,
+          travel: Number(travelEl.value) || 0,
+          marginPercent: Number(marginEl.value) || 0,
+          minimumPrice: Number(minimumPriceEl.value) || 0,
+          roundStep: Number(roundStepEl.value) || 1,
+          roomBaseMinutes: { ...roomBaseMinutes }
+        };
+      }
+
+      function updateResults() {
+        const inputs = getInputs();
+        const results = calculateAll(inputs);
+
+        // Update display
+        resultPersonHours.textContent = results.personHours.toFixed(2);
+        resultCrewHours.textContent = results.crewHours.toFixed(2);
+        resultCost.textContent = "$" + results.cost.toFixed(2);
+
+        if (results.marginError) {
+          resultPriceMargin.textContent = "Error";
+          resultClientPrice.textContent = "N/A";
+          resultEffectiveHourly.textContent = "$0.00";
+          marginErrorEl.textContent = results.marginError;
+          marginErrorEl.style.display = "block";
+          minimumNoteEl.textContent = "";
+        } else {
+          resultPriceMargin.textContent = "$" + results.priceAtMargin.toFixed(2);
+          resultClientPrice.textContent = "$" + results.clientPrice.toFixed(2);
+          resultEffectiveHourly.textContent = "$" + results.effectiveHourly.toFixed(2);
+          marginErrorEl.style.display = "none";
+          
+          if (results.minimumApplied) {
+            minimumNoteEl.textContent = " (minimum price applied)";
+          } else {
+            minimumNoteEl.textContent = "";
+          }
+        }
+
+        // Update room minutes display
+        document.querySelectorAll("#rooms-body tr").forEach((row, index) => {
+          const room = rooms[index];
+          if (room) {
+            const minutesCell = row.querySelector(".room-minutes");
+            if (minutesCell) {
+              minutesCell.textContent = calculateRoomMinutes(room).toFixed(0);
+            }
+          }
+        });
+      }
+
+      // Event handlers
+      function handleRoomChange(e) {
+        const index = parseInt(e.target.dataset.index, 10);
+        const room = rooms[index];
+        if (!room) return;
+        if (e.target.classList.contains("room-type")) room.type = e.target.value;
+        else if (e.target.classList.contains("room-size")) room.size = e.target.value;
+        else if (e.target.classList.contains("room-condition")) room.condition = e.target.value;
+        else if (e.target.classList.contains("room-count")) room.count = Math.max(1, parseInt(e.target.value, 10) || 1);
+        updateResults();
+      }
+
+      function handleRoomDelete(e) {
+        const index = parseInt(e.target.dataset.index, 10);
+        rooms.splice(index, 1);
+        renderRooms();
+        updateResults();
+      }
+
+      function handleAddonChange(e) {
+        const name = e.target.dataset.name;
+        const addon = addons[name];
+        if (!addon) return;
+        if (e.target.classList.contains("addon-enabled")) addon.enabled = e.target.checked;
+        else if (e.target.classList.contains("addon-minutes")) addon.minutes = Math.max(0, parseInt(e.target.value, 10) || 0);
+        else if (e.target.classList.contains("addon-count")) addon.count = Math.max(1, parseInt(e.target.value, 10) || 1);
+        updateResults();
+      }
+
+      function handleBaseMinuteChange(e) {
+        const type = e.target.dataset.type;
+        roomBaseMinutes[type] = Math.max(0, parseInt(e.target.value, 10) || 0);
+        updateResults();
+      }
+
+      function addRoom() {
+        rooms.push({
+          type: "Kitchen",
+          size: "Medium",
+          condition: "Normal",
+          count: 1
+        });
+        renderRooms();
+        updateResults();
+      }
+
+      // Copy summary
+      copySummaryBtn.addEventListener("click", async function() {
+        const inputs = getInputs();
+        const results = calculateAll(inputs);
+        const summary = generateSummary(inputs, results);
+        try {
+          await navigator.clipboard.writeText(summary);
+          const originalText = copySummaryBtn.textContent;
+          copySummaryBtn.textContent = "Copied!";
+          setTimeout(() => { copySummaryBtn.textContent = originalText; }, 1500);
+        } catch (err) {
+          // Fallback for older browsers
+          const textarea = document.createElement("textarea");
+          textarea.value = summary;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+          copySummaryBtn.textContent = "Copied!";
+          setTimeout(() => { copySummaryBtn.textContent = "Copy Summary"; }, 1500);
+        }
+      });
+
+      // Input listeners
+      [crewSizeEl, wageEl, payrollEl, suppliesEl, travelEl, marginEl, minimumPriceEl, roundStepEl].forEach(el => {
+        el.addEventListener("input", updateResults);
+        el.addEventListener("change", updateResults);
+      });
+
+      addRoomBtn.addEventListener("click", addRoom);
+
+      // Initialize
+      initAddons();
+      // Start with a couple example rooms
+      rooms = [
+        { type: "Kitchen", size: "Medium", condition: "Normal", count: 1 },
+        { type: "Bathroom", size: "Medium", condition: "Normal", count: 1 }
+      ];
+      renderRooms();
+      renderAddons();
+      renderBaseMinutes();
+      updateResults();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carpet Cleaning Price Calculator (Rooms, Stairs, Add-ons) | Caddy Sheets</title>
+  <meta name="description" content="Free carpet cleaning price calculator. List areas, stairs, spots and setup time, add your own wage and costs, and get a price per job, per area and per sq ft.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/carpet-cleaning-price-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Carpet Cleaning Price Calculator (Rooms, Stairs, Add-ons) | Caddy Sheets">
+  <meta property="og:description" content="Free carpet cleaning price calculator. List areas, stairs, spots and setup time, add your own wage and costs, and get a price per job, per area and per sq ft.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/carpet-cleaning-price-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Carpet Cleaning Price Calculator (Rooms, Stairs, Add-ons) | Caddy Sheets">
+  <meta name="twitter:description" content="Free carpet cleaning price calculator. List areas, stairs, spots and setup time, add your own wage and costs, and get a price per job, per area and per sq ft.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; opacity: 0.95; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid input[type="text"], .grid select { width: 100%; min-width: 0; }
+    .check-row label { flex-direction: row; align-items: center; gap: 8px; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; font-weight: 600; color: var(--gray-800); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .content-section ul { margin: 0 0 12px 22px; color: var(--gray-700); font-size: 0.9375rem; line-height: 1.7; }
+    .content-section li { margin-bottom: 6px; }
+    #rooms-table input[type="checkbox"] { width: 20px; height: 20px; }
+    #rooms-table input[type="text"] { min-width: 90px; }
+    #rooms-table input[type="number"] { min-width: 64px; }
+    #rooms-table select { min-width: 90px; }
+    #rooms-table th small { display: block; font-weight: 400; color: var(--gray-600); }
+    .table-note { margin-top: 8px; }
+    .minutes-cell { font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      #rooms-table th, #rooms-table td { padding: 8px 4px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Carpet Cleaning Price Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/carpet-cleaning-price-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free carpet cleaning price calculator. List areas, stairs, spots and setup time, add your own wage and costs, and get a price per job, per area and per sq ft."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I price carpet cleaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add up the square feet and multiply by your own minutes per 100 sq ft, then add minutes for furniture, stairs, pre-treatment, spots and setup. Apply your wage plus overhead, then supplies, travel and equipment, and divide the cost by one minus your target margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I price carpet cleaning per room or per square foot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each has trade-offs. Per room is easy to explain; per square foot follows size but ignores stairs and spots. The calculator builds the price from time and shows the effective price per area and per square foot so you can use whichever you prefer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I promise that a stain will come out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Results depend on the fiber, the stain and its history. Put in writing what you will attempt and that results are not guaranteed, and price extra spot treatment before doing it."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Carpet cleaning</nav>
+      <h1>Carpet Cleaning Price Calculator</h1>
+      <p class="tagline">Price carpet jobs by area, stairs and add-ons from your own timings</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+<section class="input-group" aria-labelledby="areas-h">
+<h3 id="areas-h">1. Areas</h3>
+<p class="hint">One row per room or area. Tick 'furniture moved' if you move furniture there.</p>
+<div class="table-wrapper">
+<table id="rooms-table">
+<thead><tr><th scope="col">Area</th><th scope="col">Sq ft</th><th scope="col">Furniture moved</th><th scope="col"><button type="button" id="add-room-btn" class="btn-icon" aria-label="Add area row">+</button></th></tr></thead>
+<tbody id="rooms-body"></tbody>
+</table>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="time-h">
+<h3 id="time-h">2. Time assumptions</h3>
+<p class="hint">All minutes are editable - example - use your own.</p>
+<div class="grid grid-2">
+<label>Minutes per 100 sq ft<input type="number" id="min100" inputmode="decimal" value="12" min="0" step="0.5" aria-describedby="min100-hint"><span id="min100-hint" class="hint">Example only - replace with your own timing</span></label>
+<label>Furniture moving, minutes per ticked area<input type="number" id="furn-min" inputmode="decimal" value="10" min="0" step="1" aria-describedby="furn-min-hint"><span id="furn-min-hint" class="hint">Default 10 - example - use your own</span></label>
+<label>Stairs (steps)<input type="number" id="stairs" inputmode="decimal" value="0" min="0" step="1" aria-describedby="stairs-hint"><span id="stairs-hint" class="hint"></span></label>
+<label>Minutes per step<input type="number" id="stair-min" inputmode="decimal" value="3" min="0" step="1" aria-describedby="stair-min-hint"><span id="stair-min-hint" class="hint">Default 3 - example - use your own</span></label>
+<label>Traffic-lane pre-treatment (sq ft)<input type="number" id="pre-sqft" inputmode="decimal" value="0" min="0" step="1" aria-describedby="pre-sqft-hint"><span id="pre-sqft-hint" class="hint">Square feet to pre-treat</span></label>
+<label>Pre-treatment minutes per 100 sq ft<input type="number" id="pre-min" inputmode="decimal" value="5" min="0" step="1" aria-describedby="pre-min-hint"><span id="pre-min-hint" class="hint">Default 5 - example - use your own</span></label>
+<label>Spot treatments (count)<input type="number" id="spots" inputmode="decimal" value="0" min="0" step="1" aria-describedby="spots-hint"><span id="spots-hint" class="hint"></span></label>
+<label>Minutes per spot<input type="number" id="spot-min" inputmode="decimal" value="5" min="0" step="1" aria-describedby="spot-min-hint"><span id="spot-min-hint" class="hint">Default 5 - example - use your own</span></label>
+<label>Setup + teardown (minutes per job)<input type="number" id="setup" inputmode="decimal" value="30" min="0" step="1" aria-describedby="setup-hint"><span id="setup-hint" class="hint">Default 30 - example - use your own</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="costs-h">
+<h3 id="costs-h">3. Costs and price</h3>
+<div class="grid grid-2">
+<label>Equipment cost per job ($)<input type="number" id="equipment" inputmode="decimal" value="0" min="0" step="1" aria-describedby="equipment-hint"><span id="equipment-hint" class="hint">Machine wear, fuel, rental - added on top of supplies and travel - example - use your own</span></label>
+<label>Hourly wage paid per worker ($)<input type="number" id="wage" inputmode="decimal" value="20" min="0" step="0.5" aria-describedby="wage-hint"><span id="wage-hint" class="hint">What you pay each worker per hour - example - use your own</span></label>
+<label>Payroll / overhead on wage (%)<input type="number" id="payroll" inputmode="decimal" value="15" min="0" max="100" step="1" aria-describedby="payroll-hint"><span id="payroll-hint" class="hint">Taxes, insurance, admin on top of wage - example - use your own</span></label>
+<label>Supplies / chemicals per job ($)<input type="number" id="supplies" inputmode="decimal" value="10" min="0" step="1" aria-describedby="supplies-hint"><span id="supplies-hint" class="hint">Products, consumables, wear - example - use your own</span></label>
+<label>Travel per job ($)<input type="number" id="travel" inputmode="decimal" value="5" min="0" step="1" aria-describedby="travel-hint"><span id="travel-hint" class="hint">Fuel and vehicle cost - example - use your own</span></label>
+<label>Target profit margin (% of price)<input type="number" id="margin" inputmode="decimal" value="30" min="0" max="94" step="1" aria-describedby="margin-hint"><span id="margin-hint" class="hint">Your profit as a share of the final price - example - use your own</span></label>
+<label>Minimum job price ($)<input type="number" id="minimum" inputmode="decimal" value="0" min="0" step="1" aria-describedby="minimum-hint"><span id="minimum-hint" class="hint">Floor price even if the calculated price is lower - example - use your own</span></label>
+<label>Round price up to nearest<select id="round-step" aria-describedby="round-step-hint"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select><span id="round-step-hint" class="hint">The final price is rounded up to this step</span></label>
+</div>
+</section>
+
+<section class="results-section" aria-labelledby="results-h">
+<h2 id="results-h">Results</h2>
+<div class="results-grid">
+<div class="result-card">
+<span class="result-label">Person-hours</span>
+<span class="result-value" id="r-hours">-</span>
+</div>
+<div class="result-card">
+<span class="result-label">Job cost</span>
+<span class="result-value" id="r-cost">-</span>
+<span class="hint">includes equipment</span>
+</div>
+<div class="result-card">
+<span class="result-label">Price at margin</span>
+<span class="result-value" id="r-margin">-</span>
+</div>
+<div class="result-card highlight">
+<span class="result-label">Client price</span>
+<span class="result-value result-price" id="r-price">-</span>
+<span class="result-note" id="minimum-note" aria-live="polite"></span>
+</div>
+<div class="result-card">
+<span class="result-label">Effective price per area</span>
+<span class="result-value" id="r-area">-</span>
+<span class="hint">client price / areas</span>
+</div>
+<div class="result-card">
+<span class="result-label">Effective price per sq ft</span>
+<span class="result-value" id="r-sqft">-</span>
+<span class="hint">areas only, stairs excluded</span>
+</div>
+</div>
+<div class="error-message" id="margin-error" role="alert" aria-live="assertive"></div>
+<button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+</section>
+
+<section class="cta-section" aria-labelledby="cta-h">
+<h3 id="cta-h">Quoting full deep cleans and move-outs?</h3>
+<p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel for Windows, $39) adds a room-by-room walkthrough, a client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+<div class="cta-links"><a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&utm_medium=carpet&utm_campaign=kit" class="btn-primary" target="_blank" rel="noopener">See the kit</a><a href="../" class="cta-secondary">Free deep clean price calculator</a></div>
+</section>
+    </section>
+
+<section class="content-section" aria-label="Pricing guide">
+<section>
+<h2>How the price is built</h2>
+<p>The calculator turns a carpet job into minutes. Total square feet of the areas you list, divided by 100 and multiplied by minutes per 100 sq ft, gives the cleaning time. Furniture moving is added for each area you tick. Stairs, traffic-lane pre-treatment, spot treatment and setup and teardown are added on top.</p>
+<p>Person-hours = total minutes / 60. Cost = person-hours x hourly wage x (1 + payroll and overhead %) + supplies + travel + equipment per job. Price at margin = cost / (1 - margin). The client price is the higher of that and your minimum, rounded up to the step you choose. Effective price per area and per square foot are your own numbers divided back out.</p>
+<p>Example only: 600 sq ft at an example 12 minutes per 100 sq ft is 72 minutes. Add 30 minutes of setup and teardown for 1.7 hours. At $20 an hour with 10% overhead that is $37.40. With $8 supplies, $7 travel and $15 equipment the cost is $67.40. At a 30% margin the price is $96.29, which rounds up to $100, or about $0.17 per square foot.</p>
+<p>The 12 minutes per 100 sq ft is a placeholder. Replace it with your own timing for your method and machine.</p>
+</section>
+<section>
+<h2>Per-room vs per-square-foot pricing</h2>
+<p>Per-room pricing is easy to explain, but rooms differ in size. Per-square-foot pricing is fairer on size, but ignores jobs where the time is not in the floor area: stairs, heavy traffic lanes, furniture and spots.</p>
+<p>This calculator builds the price from time, then shows the price per area and per square foot as results. Use them to explain the quote or to check it against how you normally quote. The per-square-foot figure leaves out stairs, so a job with many steps looks higher per square foot than a flat one. That is the stairs showing up, not an error.</p>
+</section>
+<section>
+<h2>Setup time, equipment and travel - the costs people forget</h2>
+<p>Short jobs make setup a large share of the time. Hoses, machine, products and teardown happen on every visit whatever the size of the carpet. Put your realistic minutes in the setup field.</p>
+<p>Equipment cost per job is a separate field. Use it for wear, machine fuel or electricity, rental, or disposal, depending on how you work. It is added to cost and is not multiplied by labor overhead. Travel and supplies are separate fields as well.</p>
+<p>A minimum job price covers the cases where a small room would calculate below what it costs you to show up.</p>
+</section>
+<section>
+<h2>Stains and pre-treatment: set expectations in writing</h2>
+<p>Pre-treatment of traffic lanes takes time before the machine starts, so it has its own square feet and minutes per 100 sq ft. Spot treatment is a count of spots times minutes each.</p>
+<p>Never promise that a stain will come out. Results depend on the fiber, the age of the stain and what has been put on it before. Instead, write down what you will attempt and what you will not guarantee. A short note works:</p>
+<ul>
+<li>Which areas, stairs and spots are included.</li>
+<li>That treatment of stains is an attempt, and results are not guaranteed.</li>
+<li>Which furniture you will move and which you will not.</li>
+<li>Anything you will photograph before starting.</li>
+</ul>
+<p>Price extra spot treatment before doing it, and show the client the new total.</p>
+</section>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+  (function () {
+    'use strict';
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var n = parseFloat($(id).value); return isFinite(n) ? n : 0; }
+  function money(x) { return x === null || x === undefined ? 'N/A' : '$' + x.toFixed(2); }
+  function setText(id, t) { $(id).textContent = t; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function opts(list, sel) {
+    return list.map(function (v) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  }
+  function showErrors(msgs) {
+    var el = $('margin-error');
+    if (msgs.length) { el.textContent = msgs.join(' '); el.style.display = 'block'; }
+    else { el.textContent = ''; el.style.display = 'none'; }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+  function wireCopy(getText) {
+    var btn = $('copy-summary-btn');
+    btn.addEventListener('click', function () {
+      var text = getText();
+      function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy summary'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  }
+  function wireLive(ids, fn) {
+    ids.forEach(function (id) { var el = $(id); el.addEventListener('input', fn); el.addEventListener('change', fn); });
+  }
+
+  var areas = [{ name: 'Living room', sqft: 300, furniture: true }, { name: 'Bedroom', sqft: 150, furniture: false }];
+  var body = $('rooms-body');
+  var IDS = ['min100','furn-min','stairs','stair-min','pre-sqft','pre-min','spots','spot-min','setup','equipment','wage','payroll','supplies','travel','margin','minimum','round-step'];
+  function renderRows() {
+    body.innerHTML = areas.map(function (a, i) {
+      return '<tr>' +
+        '<td><input type="text" class="a-name" data-i="' + i + '" value="' + esc(a.name) + '" aria-label="Area name, row ' + (i + 1) + '" maxlength="40"></td>' +
+        '<td><input type="number" class="a-sqft" data-i="' + i + '" min="0" step="10" value="' + a.sqft + '" aria-label="Square feet, row ' + (i + 1) + '"></td>' +
+        '<td><input type="checkbox" class="a-furn" data-i="' + i + '"' + (a.furniture ? ' checked' : '') + ' aria-label="Furniture moved, row ' + (i + 1) + '"></td>' +
+        '<td><button type="button" class="btn-icon btn-delete" data-i="' + i + '" aria-label="Remove row ' + (i + 1) + '">&times;</button></td></tr>';
+    }).join('');
+  }
+  function readInputs() {
+    return {
+      areas: areas.map(function (a) { return { name: a.name, sqft: a.sqft, furniture: a.furniture }; }),
+      minPer100: val('min100'), furnitureMin: val('furn-min'), stairs: val('stairs'), stairMin: val('stair-min'),
+      pretreatSqft: val('pre-sqft'), pretreatMinPer100: val('pre-min'), spots: val('spots'), spotMin: val('spot-min'), setupMin: val('setup'),
+      equipment: val('equipment'), wage: val('wage'), payrollPercent: val('payroll'), supplies: val('supplies'), travel: val('travel'),
+      marginPercent: val('margin'), minimumPrice: val('minimum'), roundStep: val('round-step') || 1
+    };
+  }
+  function update() {
+    var r = calculateAll(readInputs());
+    setText('r-hours', r.personHours.toFixed(2));
+    setText('r-cost', money(r.cost));
+    setText('r-margin', money(r.priceAtMargin));
+    setText('r-price', money(r.clientPrice));
+    setText('r-area', r.pricePerArea === null ? 'N/A' : money(r.pricePerArea));
+    setText('r-sqft', r.pricePerSqft === null ? 'N/A' : '$' + r.pricePerSqft.toFixed(3));
+    setText('minimum-note', r.minimumApplied ? '(minimum price applied)' : '');
+    showErrors(r.marginError ? [r.marginError + '.'] : []);
+  }
+  function onRow(e) {
+    var t = e.target, i = parseInt(t.getAttribute('data-i'), 10);
+    if (isNaN(i) || !areas[i]) return;
+    if (t.classList.contains('a-name')) areas[i].name = t.value;
+    else if (t.classList.contains('a-sqft')) areas[i].sqft = Math.max(0, parseFloat(t.value) || 0);
+    else if (t.classList.contains('a-furn')) areas[i].furniture = t.checked;
+    update();
+  }
+  body.addEventListener('input', onRow);
+  body.addEventListener('change', onRow);
+  body.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.classList.contains('btn-delete')) { areas.splice(parseInt(t.getAttribute('data-i'), 10), 1); renderRows(); update(); }
+  });
+  $('add-room-btn').addEventListener('click', function () { areas.push({ name: 'Area ' + (areas.length + 1), sqft: 100, furniture: false }); renderRows(); update(); });
+  wireLive(IDS, update);
+  wireCopy(function () { var i = readInputs(); return generateSummary(i, calculateAll(i)); });
+  renderRows();
+  update();
+
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recurring House Cleaning Price Calculator (Weekly, Biweekly, Monthly) | Caddy Sheets</title>
+  <meta name="description" content="Free recurring house cleaning price calculator. Price weekly, biweekly or monthly cleans and the first clean from your own minutes, wage and margin.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/recurring-house-cleaning-price-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Recurring House Cleaning Price Calculator (Weekly, Biweekly, Monthly) | Caddy Sheets">
+  <meta property="og:description" content="Free recurring house cleaning price calculator. Price weekly, biweekly or monthly cleans and the first clean from your own minutes, wage and margin.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/recurring-house-cleaning-price-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Recurring House Cleaning Price Calculator (Weekly, Biweekly, Monthly) | Caddy Sheets">
+  <meta name="twitter:description" content="Free recurring house cleaning price calculator. Price weekly, biweekly or monthly cleans and the first clean from your own minutes, wage and margin.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; opacity: 0.95; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid input[type="text"], .grid select { width: 100%; min-width: 0; }
+    .check-row label { flex-direction: row; align-items: center; gap: 8px; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; font-weight: 600; color: var(--gray-800); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .content-section ul { margin: 0 0 12px 22px; color: var(--gray-700); font-size: 0.9375rem; line-height: 1.7; }
+    .content-section li { margin-bottom: 6px; }
+    #rooms-table input[type="checkbox"] { width: 20px; height: 20px; }
+    #rooms-table input[type="text"] { min-width: 90px; }
+    #rooms-table input[type="number"] { min-width: 64px; }
+    #rooms-table select { min-width: 90px; }
+    #rooms-table th small { display: block; font-weight: 400; color: var(--gray-600); }
+    .table-note { margin-top: 8px; }
+    .minutes-cell { font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      #rooms-table th, #rooms-table td { padding: 8px 4px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Recurring House Cleaning Price Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/recurring-house-cleaning-price-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free recurring house cleaning price calculator. Price weekly, biweekly or monthly cleans and the first clean from your own minutes, wage and margin."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I price a weekly or biweekly house cleaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add up maintenance minutes for each room, multiply by a frequency build-up factor and a pet factor, then apply your wage plus overhead, supplies and travel, and divide the cost by one minus your target margin. The calculator shows the visit price and the monthly revenue from the client."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why charge more for the first clean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first visit starts from a home with buildup that later visits do not have to remove. A first-visit multiplier raises the minutes so the first clean is priced for the real work. The default of 2.0 is an editable example."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if a client's home changes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Walk it again and re-enter the rooms and pets. A new pet or an extra room changes the time a visit takes, so give the client the updated price in writing with a start date."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Recurring house cleaning</nav>
+      <h1>Recurring House Cleaning Price Calculator</h1>
+      <p class="tagline">Price weekly, biweekly and monthly maintenance cleans, plus the first clean</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+<section class="input-group" aria-labelledby="rooms-h">
+<h3 id="rooms-h">1. Rooms</h3>
+<p class="hint">One row per room type. Size changes the minutes (Small x0.8, Medium x1.0, Large x1.3). Base maintenance minutes are editable below.</p>
+<div class="table-wrapper">
+<table id="rooms-table">
+<thead><tr><th scope="col">Room type</th><th scope="col">Size</th><th scope="col">Count</th><th scope="col">Est. min</th><th scope="col"><button type="button" id="add-room-btn" class="btn-icon" aria-label="Add room row">+</button></th></tr></thead>
+<tbody id="rooms-body"></tbody>
+</table>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="schedule-h">
+<h3 id="schedule-h">2. Schedule and home</h3>
+<div class="grid grid-2">
+<label>Frequency<select id="frequency" aria-describedby="frequency-hint"><option value="Weekly" selected>Weekly (4.33 visits a month)</option><option value="Biweekly">Biweekly (2.17 visits a month)</option><option value="Monthly">Monthly (1 visit a month)</option></select><span id="frequency-hint" class="hint">Sets the build-up multiplier and visits per month</span></label>
+<label>Pets in the home<select id="pets" aria-describedby="pets-hint"><option value="None" selected>None</option><option value="One pet">One pet</option><option value="Several pets">Several pets</option></select><span id="pets-hint" class="hint">Adds minutes for hair and extra tidying</span></label>
+<label>First-visit multiplier<input type="number" id="first-mult" inputmode="decimal" value="2.0" min="0" step="0.1" aria-describedby="first-mult-hint"><span id="first-mult-hint" class="hint">Example default 2.0 - example - use your own</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="costs-h">
+<h3 id="costs-h">3. Costs and price</h3>
+<div class="grid grid-2">
+<label>Hourly wage paid per worker ($)<input type="number" id="wage" inputmode="decimal" value="20" min="0" step="0.5" aria-describedby="wage-hint"><span id="wage-hint" class="hint">What you pay each worker per hour - example - use your own</span></label>
+<label>Payroll / overhead on wage (%)<input type="number" id="payroll" inputmode="decimal" value="15" min="0" max="100" step="1" aria-describedby="payroll-hint"><span id="payroll-hint" class="hint">Taxes, insurance, admin on top of wage - example - use your own</span></label>
+<label>Supplies per visit ($)<input type="number" id="supplies" inputmode="decimal" value="10" min="0" step="1" aria-describedby="supplies-hint"><span id="supplies-hint" class="hint">Products, consumables, wear - example - use your own</span></label>
+<label>Travel per visit ($)<input type="number" id="travel" inputmode="decimal" value="5" min="0" step="1" aria-describedby="travel-hint"><span id="travel-hint" class="hint">Fuel and vehicle cost - example - use your own</span></label>
+<label>Target profit margin (% of price)<input type="number" id="margin" inputmode="decimal" value="30" min="0" max="94" step="1" aria-describedby="margin-hint"><span id="margin-hint" class="hint">Your profit as a share of the final price - example - use your own</span></label>
+<label>Minimum visit price ($)<input type="number" id="minimum" inputmode="decimal" value="0" min="0" step="1" aria-describedby="minimum-hint"><span id="minimum-hint" class="hint">Floor price even if the calculated price is lower - example - use your own</span></label>
+<label>Round price up to nearest<select id="round-step" aria-describedby="round-step-hint"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select><span id="round-step-hint" class="hint">The final price is rounded up to this step</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="advanced-h">
+<h3 id="advanced-h">Advanced: multipliers and base minutes</h3>
+<p class="hint">All of these are editable examples - example - use your own.</p>
+<div class="grid grid-2">
+<label>Weekly build-up multiplier<input type="number" id="fm-Weekly" inputmode="decimal" value="1.0" min="0" step="0.01" aria-describedby="fm-Weekly-hint"><span id="fm-Weekly-hint" class="hint">Example default 1.0</span></label>
+<label>Biweekly build-up multiplier<input type="number" id="fm-Biweekly" inputmode="decimal" value="1.15" min="0" step="0.01" aria-describedby="fm-Biweekly-hint"><span id="fm-Biweekly-hint" class="hint">Example default 1.15</span></label>
+<label>Monthly build-up multiplier<input type="number" id="fm-Monthly" inputmode="decimal" value="1.35" min="0" step="0.01" aria-describedby="fm-Monthly-hint"><span id="fm-Monthly-hint" class="hint">Example default 1.35</span></label>
+<label>One-pet multiplier<input type="number" id="pm-one" inputmode="decimal" value="1.1" min="0" step="0.01" aria-describedby="pm-one-hint"><span id="pm-one-hint" class="hint">Example default 1.1</span></label>
+<label>Several-pets multiplier<input type="number" id="pm-several" inputmode="decimal" value="1.2" min="0" step="0.01" aria-describedby="pm-several-hint"><span id="pm-several-hint" class="hint">Example default 1.2</span></label>
+<label>Base minutes: Kitchen<input type="number" id="base-0" inputmode="decimal" value="30" min="0" step="1" aria-describedby="base-0-hint"><span id="base-0-hint" class="hint">Maintenance clean, Medium size</span></label>
+<label>Base minutes: Bathroom<input type="number" id="base-1" inputmode="decimal" value="25" min="0" step="1" aria-describedby="base-1-hint"><span id="base-1-hint" class="hint">Maintenance clean, Medium size</span></label>
+<label>Base minutes: Bedroom<input type="number" id="base-2" inputmode="decimal" value="15" min="0" step="1" aria-describedby="base-2-hint"><span id="base-2-hint" class="hint">Maintenance clean, Medium size</span></label>
+<label>Base minutes: Living room<input type="number" id="base-3" inputmode="decimal" value="20" min="0" step="1" aria-describedby="base-3-hint"><span id="base-3-hint" class="hint">Maintenance clean, Medium size</span></label>
+<label>Base minutes: Dining room<input type="number" id="base-4" inputmode="decimal" value="12" min="0" step="1" aria-describedby="base-4-hint"><span id="base-4-hint" class="hint">Maintenance clean, Medium size</span></label>
+<label>Base minutes: Hallway/stairs<input type="number" id="base-5" inputmode="decimal" value="10" min="0" step="1" aria-describedby="base-5-hint"><span id="base-5-hint" class="hint">Maintenance clean, Medium size</span></label>
+<label>Base minutes: Laundry<input type="number" id="base-6" inputmode="decimal" value="10" min="0" step="1" aria-describedby="base-6-hint"><span id="base-6-hint" class="hint">Maintenance clean, Medium size</span></label>
+<label>Base minutes: Other<input type="number" id="base-7" inputmode="decimal" value="15" min="0" step="1" aria-describedby="base-7-hint"><span id="base-7-hint" class="hint">Maintenance clean, Medium size</span></label>
+</div>
+</section>
+
+<section class="results-section" aria-labelledby="results-h">
+<h2 id="results-h">Results</h2>
+<div class="results-grid">
+<div class="result-card">
+<span class="result-label">Person-hours per visit</span>
+<span class="result-value" id="r-hours">-</span>
+</div>
+<div class="result-card">
+<span class="result-label">Cost per visit</span>
+<span class="result-value" id="r-cost">-</span>
+</div>
+<div class="result-card">
+<span class="result-label">Price at margin</span>
+<span class="result-value" id="r-margin">-</span>
+<span class="hint">per visit</span>
+</div>
+<div class="result-card highlight">
+<span class="result-label">Price per visit</span>
+<span class="result-value result-price" id="r-price">-</span>
+<span class="result-note" id="minimum-note" aria-live="polite"></span>
+</div>
+<div class="result-card">
+<span class="result-label">Monthly revenue from this client</span>
+<span class="result-value" id="r-monthly">-</span>
+<span class="hint">price per visit x visits a month</span>
+</div>
+<div class="result-card highlight">
+<span class="result-label">First-clean price</span>
+<span class="result-value result-price" id="r-first">-</span>
+<span class="result-note" id="first-note" aria-live="polite"></span>
+</div>
+<div class="result-card">
+<span class="result-label">First-clean person-hours</span>
+<span class="result-value" id="r-first-hours">-</span>
+</div>
+</div>
+<div class="error-message" id="margin-error" role="alert" aria-live="assertive"></div>
+<button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+</section>
+
+<section class="cta-section" aria-labelledby="cta-h">
+<h3 id="cta-h">Need the walkthrough, scope and change approvals for that first clean?</h3>
+<p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel for Windows, $39) adds a room-by-room walkthrough, a client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+<div class="cta-links"><a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&utm_medium=recurring&utm_campaign=kit" class="btn-primary" target="_blank" rel="noopener">See the kit</a><a href="../" class="cta-secondary">Free deep clean price calculator</a></div>
+</section>
+    </section>
+
+<section class="content-section" aria-label="Pricing guide">
+<section>
+<h2>How recurring prices are built</h2>
+<p>A recurring maintenance clean is priced from minutes, like any other clean. Each room has a base number of maintenance minutes, which is lower than a deep-clean figure because the home is kept up. The base is multiplied by a size factor (Small 0.8, Medium 1.0, Large 1.3) and the room count, then summed.</p>
+<p>Visit minutes = room minutes x frequency build-up x pet factor. Cost = hours x wage x (1 + payroll and overhead %) + supplies + travel. Price at margin = cost / (1 - margin). The visit price is the higher of that and your minimum, rounded up to the step you choose. Monthly revenue from this client = visit price x visits per month (weekly 4.33, biweekly 2.17, monthly 1).</p>
+<p>Example only: rooms totalling 145 minutes, weekly, no pets, is 2.42 hours. At $20 an hour with 10% overhead plus $10 of supplies and travel, the cost is $63.17. At a 30% margin the price is $90.24, which rounds up to $95 when rounding to the nearest $5.</p>
+<p>All the base minutes and multipliers are editable. The defaults are starting points to be replaced with your own timings.</p>
+</section>
+<section>
+<h2>Why the first clean costs more</h2>
+<p>The first visit usually starts from a home nobody on your team has cleaned before. Surfaces carry buildup that later visits never have to remove, so a first clean needs more time than a maintenance visit.</p>
+<p>The calculator handles this with a first-visit multiplier, set to 2.0 as an editable example. First clean minutes = room minutes x pet factor x first-visit multiplier. The frequency build-up is not applied, because the first clean brings the home to a baseline regardless of the schedule that follows. Supplies, travel, margin, minimum and rounding then work exactly as for a normal visit.</p>
+<p>Quote the first clean as its own line and tell the client why. Disagreements about price often come from surprise, not from the number itself.</p>
+</section>
+<section>
+<h2>Weekly vs biweekly vs monthly: build-up and scheduling</h2>
+<p>The longer the gap between visits, the more buildup each visit has to remove. The frequency build-up multiplier (editable examples: weekly 1.0, biweekly 1.15, monthly 1.35) raises the minutes for less frequent visits.</p>
+<p>Weekly clients usually give you the most predictable route and schedule. Monthly visits take longer each time but happen less often, so the monthly revenue shown can differ a lot between frequencies even when the per-visit price rises. Compare the monthly revenue and person-hours per month, not the visit price alone.</p>
+<p>Check your own timings after a few visits. If a monthly home consistently takes 1.6 times a weekly visit instead of 1.35, change the multiplier to match.</p>
+</section>
+<section>
+<h2>Re-pricing a client when the home changes</h2>
+<p>Quotes go stale. A new dog, a new baby, an added bedroom or a renovation can all change the time a visit takes. Do not absorb that silently.</p>
+<ul>
+<li>Walk the home again whenever the client mentions a change, and re-enter the rooms and pet setting.</li>
+<li>Compare your logged visit times with what the calculator expects before and after.</li>
+<li>Give the client the new price with a reason and a start date, in writing.</li>
+</ul>
+<p>Review each recurring client now and then even without a change. If visits keep running over, the base minutes for that home are wrong, not the client.</p>
+</section>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+  (function () {
+    'use strict';
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var n = parseFloat($(id).value); return isFinite(n) ? n : 0; }
+  function money(x) { return x === null || x === undefined ? 'N/A' : '$' + x.toFixed(2); }
+  function setText(id, t) { $(id).textContent = t; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function opts(list, sel) {
+    return list.map(function (v) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  }
+  function showErrors(msgs) {
+    var el = $('margin-error');
+    if (msgs.length) { el.textContent = msgs.join(' '); el.style.display = 'block'; }
+    else { el.textContent = ''; el.style.display = 'none'; }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+  function wireCopy(getText) {
+    var btn = $('copy-summary-btn');
+    btn.addEventListener('click', function () {
+      var text = getText();
+      function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy summary'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  }
+  function wireLive(ids, fn) {
+    ids.forEach(function (id) { var el = $(id); el.addEventListener('input', fn); el.addEventListener('change', fn); });
+  }
+
+  var TYPES = ["Kitchen", "Bathroom", "Bedroom", "Living room", "Dining room", "Hallway/stairs", "Laundry", "Other"];
+  var SIZES = ['Small', 'Medium', 'Large'];
+  var rooms = [{ type: 'Kitchen', size: 'Medium', count: 1 }, { type: 'Bathroom', size: 'Medium', count: 2 },
+    { type: 'Bedroom', size: 'Medium', count: 3 }, { type: 'Living room', size: 'Medium', count: 1 }];
+  var body = $('rooms-body');
+  var FIXED = ['frequency','pets','first-mult','wage','payroll','supplies','travel','margin','minimum','round-step','fm-Weekly','fm-Biweekly','fm-Monthly','pm-one','pm-several'];
+  TYPES.forEach(function (t, i) { FIXED.push('base-' + i); });
+
+  function renderRows() {
+    body.innerHTML = rooms.map(function (r, i) {
+      return '<tr>' +
+        '<td><select class="r-type" data-i="' + i + '" aria-label="Room type, row ' + (i + 1) + '">' + opts(TYPES, r.type) + '</select></td>' +
+        '<td><select class="r-size" data-i="' + i + '" aria-label="Size, row ' + (i + 1) + '">' + opts(SIZES, r.size) + '</select></td>' +
+        '<td><input type="number" class="r-count" data-i="' + i + '" min="1" max="20" step="1" value="' + r.count + '" aria-label="Count, row ' + (i + 1) + '"></td>' +
+        '<td class="minutes-cell"></td>' +
+        '<td><button type="button" class="btn-icon btn-delete" data-i="' + i + '" aria-label="Remove row ' + (i + 1) + '">&times;</button></td></tr>';
+    }).join('');
+  }
+  function baseMinutes() {
+    var b = {};
+    TYPES.forEach(function (t, i) { b[t] = val('base-' + i); });
+    return b;
+  }
+  function readInputs() {
+    return {
+      rooms: rooms.map(function (r) { return { type: r.type, size: r.size, count: r.count }; }),
+      baseMinutes: baseMinutes(),
+      frequency: $('frequency').value, pets: $('pets').value, firstVisitMultiplier: val('first-mult'),
+      frequencyMultipliers: { Weekly: val('fm-Weekly'), Biweekly: val('fm-Biweekly'), Monthly: val('fm-Monthly') },
+      petMultipliers: { 'None': 1, 'One pet': val('pm-one'), 'Several pets': val('pm-several') },
+      wage: val('wage'), payrollPercent: val('payroll'), supplies: val('supplies'), travel: val('travel'),
+      marginPercent: val('margin'), minimumPrice: val('minimum'), roundStep: val('round-step') || 1
+    };
+  }
+  function update() {
+    var inp = readInputs();
+    var r = calculateAll(inp);
+    var cells = body.querySelectorAll('.minutes-cell');
+    rooms.forEach(function (room, i) {
+      var one = calculateAll({ rooms: [room], baseMinutes: inp.baseMinutes, frequency: 'Weekly', pets: 'None', firstVisitMultiplier: 1,
+        frequencyMultipliers: { Weekly: 1 }, petMultipliers: { None: 1 }, wage: 0, payrollPercent: 0, supplies: 0, travel: 0, marginPercent: 0, minimumPrice: 0, roundStep: 1 });
+      if (cells[i]) cells[i].textContent = one.roomMinutes.toFixed(0);
+    });
+    setText('r-hours', r.personHoursPerVisit.toFixed(2));
+    setText('r-cost', money(r.visitCost));
+    setText('r-margin', money(r.visitPriceAtMargin));
+    setText('r-price', money(r.pricePerVisit));
+    setText('r-monthly', money(r.monthlyRevenue));
+    setText('r-first', money(r.firstCleanPrice));
+    setText('r-first-hours', r.firstPersonHours.toFixed(2));
+    setText('minimum-note', r.visitMinimumApplied ? '(minimum price applied)' : '');
+    setText('first-note', r.firstMinimumApplied ? '(minimum price applied)' : '');
+    showErrors(r.marginError ? [r.marginError + '.'] : []);
+  }
+  body.addEventListener('change', function (e) {
+    var t = e.target, i = parseInt(t.getAttribute('data-i'), 10);
+    if (isNaN(i) || !rooms[i]) return;
+    if (t.classList.contains('r-type')) rooms[i].type = t.value;
+    else if (t.classList.contains('r-size')) rooms[i].size = t.value;
+    else if (t.classList.contains('r-count')) rooms[i].count = Math.max(1, parseInt(t.value, 10) || 1);
+    update();
+  });
+  body.addEventListener('input', function (e) {
+    var t = e.target, i = parseInt(t.getAttribute('data-i'), 10);
+    if (t.classList.contains('r-count') && rooms[i]) { rooms[i].count = Math.max(1, parseInt(t.value, 10) || 1); update(); }
+  });
+  body.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.classList.contains('btn-delete')) { rooms.splice(parseInt(t.getAttribute('data-i'), 10), 1); renderRows(); update(); }
+  });
+  $('add-room-btn').addEventListener('click', function () { rooms.push({ type: 'Bedroom', size: 'Medium', count: 1 }); renderRows(); update(); });
+  wireLive(FIXED, update);
+  wireCopy(function () { var i = readInputs(); return generateSummary(i, calculateAll(i)); });
+  renderRows();
+  update();
+
+  })();
+  </script>
+</body>
+</html>

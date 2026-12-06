@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airbnb Turnover Cleaning Price Calculator | Caddy Sheets</title>
+  <meta name="description" content="Free Airbnb turnover cleaning price calculator. Add bedrooms, laundry, restocking and photo checks, then your own wage and margin to price each turnover.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/airbnb-turnover-cleaning-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Airbnb Turnover Cleaning Price Calculator | Caddy Sheets">
+  <meta property="og:description" content="Free Airbnb turnover cleaning price calculator. Add bedrooms, laundry, restocking and photo checks, then your own wage and margin to price each turnover.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/airbnb-turnover-cleaning-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Airbnb Turnover Cleaning Price Calculator | Caddy Sheets">
+  <meta name="twitter:description" content="Free Airbnb turnover cleaning price calculator. Add bedrooms, laundry, restocking and photo checks, then your own wage and margin to price each turnover.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; opacity: 0.95; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid input[type="text"], .grid select { width: 100%; min-width: 0; }
+    .check-row label { flex-direction: row; align-items: center; gap: 8px; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; font-weight: 600; color: var(--gray-800); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .content-section ul { margin: 0 0 12px 22px; color: var(--gray-700); font-size: 0.9375rem; line-height: 1.7; }
+    .content-section li { margin-bottom: 6px; }
+    #rooms-table input[type="checkbox"] { width: 20px; height: 20px; }
+    #rooms-table input[type="text"] { min-width: 90px; }
+    #rooms-table input[type="number"] { min-width: 64px; }
+    #rooms-table select { min-width: 90px; }
+    #rooms-table th small { display: block; font-weight: 400; color: var(--gray-600); }
+    .table-note { margin-top: 8px; }
+    .minutes-cell { font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      #rooms-table th, #rooms-table td { padding: 8px 4px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Airbnb Turnover Cleaning Price Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/airbnb-turnover-cleaning-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free Airbnb turnover cleaning price calculator. Add bedrooms, laundry, restocking and photo checks, then your own wage and margin to price each turnover."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I price an Airbnb turnover clean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add up the minutes for the bedrooms, bathrooms, kitchen and living areas, then the task minutes for bed changes, laundry, restocking and the photo check. Multiply the hours by your wage plus overhead, add supplies and travel, and divide by one minus your target margin. The calculator does this live from your own numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the condition setting change the laundry and restocking time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Here the condition multiplier is applied only to the cleaning minutes for rooms. Bed changes, laundry loads, restocking and the inventory check keep their set minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should be in a host agreement for turnovers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "State what is included, what is not included and quoted separately, the check-out and check-in window, who supplies consumables, how damage is reported, and short-notice and payment terms. This is general guidance, not legal advice."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Airbnb turnover</nav>
+      <h1>Airbnb Turnover Cleaning Price Calculator</h1>
+      <p class="tagline">Price a short-term-rental turnover from your own minutes and costs</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+<section class="input-group" aria-labelledby="unit-h">
+<h3 id="unit-h">1. The unit</h3>
+<p class="hint">Count what you clean on each turnover. Every minutes-per-item box is editable - example - use your own.</p>
+<div class="grid grid-2">
+<label>Bedrooms (count)<input type="number" id="bedrooms" inputmode="decimal" value="2" min="0" step="1" aria-describedby="bedrooms-hint"><span id="bedrooms-hint" class="hint"></span></label>
+<label>Minutes per bedroom<input type="number" id="bedroom-min" inputmode="decimal" value="25" min="0" step="1" aria-describedby="bedroom-min-hint"><span id="bedroom-min-hint" class="hint">Default 25 - example - use your own</span></label>
+<label>Bathrooms (count)<input type="number" id="bathrooms" inputmode="decimal" value="1" min="0" step="1" aria-describedby="bathrooms-hint"><span id="bathrooms-hint" class="hint"></span></label>
+<label>Minutes per bathroom<input type="number" id="bathroom-min" inputmode="decimal" value="30" min="0" step="1" aria-describedby="bathroom-min-hint"><span id="bathroom-min-hint" class="hint">Default 30 - example - use your own</span></label>
+<label>Kitchen size<select id="kitchen" aria-describedby="kitchen-hint"><option value="Small">Small (30 min)</option><option value="Medium" selected>Medium (45 min)</option><option value="Large">Large (60 min)</option></select><span id="kitchen-hint" class="hint">Kitchen minutes by size</span></label>
+<label>Condition<select id="condition" aria-describedby="condition-hint"><option value="Light">Light (x0.85)</option><option value="Normal" selected>Normal (x1.0)</option><option value="Heavy">Heavy (x1.4)</option></select><span id="condition-hint" class="hint">Applied to room cleaning minutes only</span></label>
+<label>Living areas (count)<input type="number" id="living" inputmode="decimal" value="1" min="0" step="1" aria-describedby="living-hint"><span id="living-hint" class="hint"></span></label>
+<label>Minutes per living area<input type="number" id="living-min" inputmode="decimal" value="20" min="0" step="1" aria-describedby="living-min-hint"><span id="living-min-hint" class="hint">Default 20 - example - use your own</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="tasks-h">
+<h3 id="tasks-h">2. Turnover tasks</h3>
+<p class="hint">These minutes are not changed by the condition setting.</p>
+<div class="grid grid-2">
+<label>Beds to strip and remake (count)<input type="number" id="beds" inputmode="decimal" value="3" min="0" step="1" aria-describedby="beds-hint"><span id="beds-hint" class="hint"></span></label>
+<label>Minutes per bed<input type="number" id="bed-min" inputmode="decimal" value="10" min="0" step="1" aria-describedby="bed-min-hint"><span id="bed-min-hint" class="hint">Default 10 - example - use your own</span></label>
+<label>Laundry loads done on site (count)<input type="number" id="loads" inputmode="decimal" value="1" min="0" step="1" aria-describedby="loads-hint"><span id="loads-hint" class="hint"></span></label>
+<label>Hands-on minutes per load<input type="number" id="load-min" inputmode="decimal" value="15" min="0" step="1" aria-describedby="load-min-hint"><span id="load-min-hint" class="hint">Loading, moving, folding - example - use your own</span></label>
+<label>Restocking supplies (minutes)<input type="number" id="restock" inputmode="decimal" value="10" min="0" step="1" aria-describedby="restock-hint"><span id="restock-hint" class="hint">Checking and refilling consumables</span></label>
+<label>Damage / inventory check with photos (minutes)<input type="number" id="inspect" inputmode="decimal" value="10" min="0" step="1" aria-describedby="inspect-hint"><span id="inspect-hint" class="hint">Walk-through and photos for the host</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="costs-h">
+<h3 id="costs-h">3. Crew, costs and volume</h3>
+<div class="grid grid-2">
+<label>Crew size (1-3)<input type="number" id="crew" inputmode="decimal" value="1" min="1" max="3" step="1" aria-describedby="crew-hint"><span id="crew-hint" class="hint">People on site</span></label>
+<label>Turnovers per month<input type="number" id="turnovers" inputmode="decimal" value="8" min="0" step="1" aria-describedby="turnovers-hint"><span id="turnovers-hint" class="hint">Example only - use your own count (used for the monthly estimate only)</span></label>
+<label>Hourly wage paid per worker ($)<input type="number" id="wage" inputmode="decimal" value="20" min="0" step="0.5" aria-describedby="wage-hint"><span id="wage-hint" class="hint">What you pay each worker per hour - example - use your own</span></label>
+<label>Payroll / overhead on wage (%)<input type="number" id="payroll" inputmode="decimal" value="15" min="0" max="100" step="1" aria-describedby="payroll-hint"><span id="payroll-hint" class="hint">Taxes, insurance, admin on top of wage - example - use your own</span></label>
+<label>Supplies / chemicals per turnover ($)<input type="number" id="supplies" inputmode="decimal" value="10" min="0" step="1" aria-describedby="supplies-hint"><span id="supplies-hint" class="hint">Products, consumables, wear - example - use your own</span></label>
+<label>Travel per turnover ($)<input type="number" id="travel" inputmode="decimal" value="5" min="0" step="1" aria-describedby="travel-hint"><span id="travel-hint" class="hint">Fuel and vehicle cost - example - use your own</span></label>
+<label>Target profit margin (% of price)<input type="number" id="margin" inputmode="decimal" value="30" min="0" max="94" step="1" aria-describedby="margin-hint"><span id="margin-hint" class="hint">Your profit as a share of the final price - example - use your own</span></label>
+<label>Minimum turnover price ($)<input type="number" id="minimum" inputmode="decimal" value="0" min="0" step="1" aria-describedby="minimum-hint"><span id="minimum-hint" class="hint">Floor price even if the calculated price is lower - example - use your own</span></label>
+<label>Round price up to nearest<select id="round-step" aria-describedby="round-step-hint"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select><span id="round-step-hint" class="hint">The final price is rounded up to this step</span></label>
+</div>
+</section>
+
+<section class="results-section" aria-labelledby="results-h">
+<h2 id="results-h">Results</h2>
+<div class="results-grid">
+<div class="result-card">
+<span class="result-label">Person-hours</span>
+<span class="result-value" id="r-hours">-</span>
+<span class="hint">all workers combined</span>
+</div>
+<div class="result-card">
+<span class="result-label">Crew hours on site</span>
+<span class="result-value" id="r-crew">-</span>
+<span class="hint">person-hours / crew</span>
+</div>
+<div class="result-card">
+<span class="result-label">Cost per turnover</span>
+<span class="result-value" id="r-cost">-</span>
+</div>
+<div class="result-card">
+<span class="result-label">Price at margin</span>
+<span class="result-value" id="r-margin">-</span>
+</div>
+<div class="result-card highlight">
+<span class="result-label">Price per turnover</span>
+<span class="result-value result-price" id="r-price">-</span>
+<span class="result-note" id="minimum-note" aria-live="polite"></span>
+</div>
+<div class="result-card">
+<span class="result-label">Monthly estimate</span>
+<span class="result-value" id="r-monthly">-</span>
+<span class="hint">price x turnovers per month</span>
+</div>
+<div class="result-card">
+<span class="result-label">Revenue per person-hour</span>
+<span class="result-value" id="r-eff">-</span>
+<span class="hint">price / person-hours</span>
+</div>
+</div>
+<div class="error-message" id="margin-error" role="alert" aria-live="assertive"></div>
+<button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+</section>
+
+<section class="cta-section" aria-labelledby="cta-h">
+<h3 id="cta-h">Quoting deep cleans and move-outs too?</h3>
+<p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel for Windows, $39) adds a room-by-room walkthrough, a client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+<div class="cta-links"><a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&utm_medium=airbnb&utm_campaign=kit" class="btn-primary" target="_blank" rel="noopener">See the kit</a><a href="../" class="cta-secondary">Free deep clean price calculator</a></div>
+</section>
+    </section>
+
+<section class="content-section" aria-label="Pricing guide">
+<section>
+<h2>How the turnover price is built</h2>
+<p>This calculator adds up the minutes for each part of a short-term-rental turnover, converts them to person-hours, and works from your own costs to a price. Bedrooms, bathrooms, living areas and the kitchen make up the cleaning minutes. Stripping and remaking beds, laundry loads, restocking and the damage and inventory check are task minutes. Every per-unit minute figure is editable, so you can use your own crew's timings.</p>
+<p>The condition setting (Light 0.85, Normal 1.0, Heavy 1.4) is applied to the cleaning minutes only. The calculator assumes a bed takes the same hands-on minutes to strip whether or not the guests left the room tidy, so task minutes stay fixed.</p>
+<p>The formulas: person-hours = total minutes / 60. Crew hours on site = person-hours / crew size. Cost = person-hours x hourly wage x (1 + payroll and overhead %) + supplies + travel. Price at margin = cost / (1 - margin). The price per turnover is the higher of that figure and your minimum, rounded up to the step you choose. The monthly estimate is that price multiplied by the turnovers per month you enter.</p>
+<p>Example only: 3.75 person-hours at $18 an hour with 10% overhead is $74.25 of labor. Add $14 of supplies and travel and the cost is $88.25. At a 40% margin the price is $88.25 / 0.60 = $147.08, which rounds up to $150 when rounding to the nearest $5.</p>
+</section>
+<section>
+<h2>Why turnovers differ from regular cleans</h2>
+<p>A regular clean runs to a schedule you agree with the client. A turnover runs to a window set by the booking calendar: checkout, then the next check-in. Four parts of the job are easy to leave out of a quote.</p>
+<ul>
+<li>Laundry. Sheets and towels may be washed on site or taken away. Only your hands-on minutes belong in the calculator: loading, moving, folding and remaking.</li>
+<li>Restocking. Toilet paper, soap, coffee, trash bags. Add the product cost to supplies if the host does not provide it.</li>
+<li>Photos and inventory. Walking the unit, photographing damage or missing items and noting what needs replacing is real work.</li>
+<li>Condition. Guests leave units in very different states. Decide in advance what evidence, such as photos or host notes, moves a unit from Normal to Heavy.</li>
+</ul>
+</section>
+<section>
+<h2>Same-day turnovers and minimum prices</h2>
+<p>Same-day turnovers compress the window, and one person may not be able to finish between checkout and check-in. Use the crew field. A second person leaves person-hours and cost unchanged but cuts the crew hours on site, which is the number to compare with the host's window. If even a full crew cannot fit, tell the host before you accept the turn and agree on a larger crew or a longer window.</p>
+<p>A minimum price protects you on small units. A light-condition studio can calculate to a very low figure, yet you still travel there, check the unit and lock up. When the minimum replaces the calculated price, the page shows a neutral note. Set your minimum from your own costs, for example the lowest price at which one short turnover still pays the person and the drive.</p>
+</section>
+<section>
+<h2>What to put in your agreement with the host</h2>
+<p>Write down what a turnover includes so neither side is guessing at checkout. Items worth stating:</p>
+<ul>
+<li>Included: which rooms, bed changes, laundry on site, restocking, and photos of any damage.</li>
+<li>Not included, to be quoted first: appliance interiors, outdoor areas, hot tubs, carpet shampooing, moving furniture, removing bulky items.</li>
+<li>The time window, and what happens if a guest checks out late or the next guest arrives early.</li>
+<li>Supplies: who buys them, and how restocking is billed.</li>
+<li>Damage: how and when you report it. Documenting is usually your job; repairs are usually not.</li>
+<li>Short-notice and cancellation terms, and payment timing.</li>
+</ul>
+<p>This is general guidance, not legal advice. For anything large, have a local professional review your agreement.</p>
+</section>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+  (function () {
+    'use strict';
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var n = parseFloat($(id).value); return isFinite(n) ? n : 0; }
+  function money(x) { return x === null || x === undefined ? 'N/A' : '$' + x.toFixed(2); }
+  function setText(id, t) { $(id).textContent = t; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function opts(list, sel) {
+    return list.map(function (v) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  }
+  function showErrors(msgs) {
+    var el = $('margin-error');
+    if (msgs.length) { el.textContent = msgs.join(' '); el.style.display = 'block'; }
+    else { el.textContent = ''; el.style.display = 'none'; }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+  function wireCopy(getText) {
+    var btn = $('copy-summary-btn');
+    btn.addEventListener('click', function () {
+      var text = getText();
+      function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy summary'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  }
+  function wireLive(ids, fn) {
+    ids.forEach(function (id) { var el = $(id); el.addEventListener('input', fn); el.addEventListener('change', fn); });
+  }
+
+  var IDS = ['bedrooms','bedroom-min','bathrooms','bathroom-min','kitchen','condition','living','living-min','beds','bed-min','loads','load-min',
+    'restock','inspect','crew','turnovers','wage','payroll','supplies','travel','margin','minimum','round-step'];
+  function readInputs() {
+    return {
+      bedrooms: val('bedrooms'), bathrooms: val('bathrooms'), kitchen: $('kitchen').value, livingAreas: val('living'),
+      beds: val('beds'), laundryLoads: val('loads'), restockMin: val('restock'), inspectMin: val('inspect'),
+      condition: $('condition').value, crew: val('crew'), turnoversPerMonth: val('turnovers'),
+      wage: val('wage'), payrollPercent: val('payroll'), supplies: val('supplies'), travel: val('travel'),
+      marginPercent: val('margin'), minimumPrice: val('minimum'), roundStep: val('round-step') || 1,
+      minutes: { bedroom: val('bedroom-min'), bathroom: val('bathroom-min'), living: val('living-min'), bed: val('bed-min'), laundryLoad: val('load-min') }
+    };
+  }
+  function update() {
+    var r = calculateAll(readInputs());
+    setText('r-hours', r.personHours.toFixed(2));
+    setText('r-crew', r.crewHours.toFixed(2));
+    setText('r-cost', money(r.cost));
+    setText('r-margin', money(r.priceAtMargin));
+    setText('r-price', money(r.clientPrice));
+    setText('r-monthly', money(r.monthlyEstimate));
+    setText('r-eff', r.marginError ? 'N/A' : money(r.effectiveHourly));
+    setText('minimum-note', r.minimumApplied ? '(minimum price applied)' : '');
+    showErrors(r.marginError ? [r.marginError + '.'] : []);
+  }
+  wireLive(IDS, update);
+  wireCopy(function () { var i = readInputs(); return generateSummary(i, calculateAll(i)); });
+  update();
+
+  })();
+  </script>
+</body>
+</html>

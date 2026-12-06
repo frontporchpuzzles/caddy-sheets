@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Window Cleaning Price Calculator (Per Window and Per Job) | Caddy Sheets</title>
+  <meta name="description" content="Free window cleaning price calculator. Enter window counts, minutes per side, screens, ladder time and your own costs to price a job and the price per window.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/window-cleaning-price-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Window Cleaning Price Calculator (Per Window and Per Job) | Caddy Sheets">
+  <meta property="og:description" content="Free window cleaning price calculator. Enter window counts, minutes per side, screens, ladder time and your own costs to price a job and the price per window.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/window-cleaning-price-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Window Cleaning Price Calculator (Per Window and Per Job) | Caddy Sheets">
+  <meta name="twitter:description" content="Free window cleaning price calculator. Enter window counts, minutes per side, screens, ladder time and your own costs to price a job and the price per window.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; opacity: 0.95; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid input[type="text"], .grid select { width: 100%; min-width: 0; }
+    .check-row label { flex-direction: row; align-items: center; gap: 8px; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; font-weight: 600; color: var(--gray-800); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .content-section ul { margin: 0 0 12px 22px; color: var(--gray-700); font-size: 0.9375rem; line-height: 1.7; }
+    .content-section li { margin-bottom: 6px; }
+    #rooms-table input[type="checkbox"] { width: 20px; height: 20px; }
+    #rooms-table input[type="text"] { min-width: 90px; }
+    #rooms-table input[type="number"] { min-width: 64px; }
+    #rooms-table select { min-width: 90px; }
+    #rooms-table th small { display: block; font-weight: 400; color: var(--gray-600); }
+    .table-note { margin-top: 8px; }
+    .minutes-cell { font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      #rooms-table th, #rooms-table td { padding: 8px 4px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Window Cleaning Price Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/window-cleaning-price-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free window cleaning price calculator. Enter window counts, minutes per side, screens, ladder time and your own costs to price a job and the price per window."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I price window cleaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Count each window type, enter your own minutes per side, choose inside, outside or both, then add minutes for screens, tracks, ladder work and hard-water treatment. Apply your wage plus overhead, supplies and travel, and divide the cost by one minus your target margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it better to price per window or per hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Per window is simple for clients but ignores differences in window type. Per hour follows the work. This calculator builds the job from hours and shows the effective price per window so you can quote either way and check it against your costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are second-storey windows handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the number of second-storey windows and the extra ladder minutes per window. The extra time is added once per window and is not doubled when you clean both sides."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Window cleaning</nav>
+      <h1>Window Cleaning Price Calculator</h1>
+      <p class="tagline">Price a window cleaning job per window and per job from your own timings</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+<section class="input-group" aria-labelledby="windows-h">
+<h3 id="windows-h">1. Windows</h3>
+<p class="hint">Enter how many of each type, and how long one side of one takes you.</p>
+<div class="grid grid-2">
+<label>Standard double-hung / slider (count)<input type="number" id="cnt-standard" inputmode="decimal" value="10" min="0" step="1" aria-describedby="cnt-standard-hint"><span id="cnt-standard-hint" class="hint"></span></label>
+<label>Minutes per side: standard double-hung<input type="number" id="min-standard" inputmode="decimal" value="6" min="0" step="1" aria-describedby="min-standard-hint"><span id="min-standard-hint" class="hint">Default 6 - example - use your own</span></label>
+<label>French / divided-lite (count)<input type="number" id="cnt-french" inputmode="decimal" value="2" min="0" step="1" aria-describedby="cnt-french-hint"><span id="cnt-french-hint" class="hint"></span></label>
+<label>Minutes per side: french<input type="number" id="min-french" inputmode="decimal" value="12" min="0" step="1" aria-describedby="min-french-hint"><span id="min-french-hint" class="hint">Default 12 - example - use your own</span></label>
+<label>Large picture (count)<input type="number" id="cnt-picture" inputmode="decimal" value="1" min="0" step="1" aria-describedby="cnt-picture-hint"><span id="cnt-picture-hint" class="hint"></span></label>
+<label>Minutes per side: large picture<input type="number" id="min-picture" inputmode="decimal" value="8" min="0" step="1" aria-describedby="min-picture-hint"><span id="min-picture-hint" class="hint">Default 8 - example - use your own</span></label>
+<label>Sliding glass door (count)<input type="number" id="cnt-door" inputmode="decimal" value="1" min="0" step="1" aria-describedby="cnt-door-hint"><span id="cnt-door-hint" class="hint"></span></label>
+<label>Minutes per side: sliding glass door<input type="number" id="min-door" inputmode="decimal" value="8" min="0" step="1" aria-describedby="min-door-hint"><span id="min-door-hint" class="hint">Default 8 - example - use your own</span></label>
+<label>Skylight (count)<input type="number" id="cnt-skylight" inputmode="decimal" value="0" min="0" step="1" aria-describedby="cnt-skylight-hint"><span id="cnt-skylight-hint" class="hint"></span></label>
+<label>Minutes per side: skylight<input type="number" id="min-skylight" inputmode="decimal" value="15" min="0" step="1" aria-describedby="min-skylight-hint"><span id="min-skylight-hint" class="hint">Default 15 - example - use your own</span></label>
+<label>Sides cleaned<select id="sides" aria-describedby="sides-hint"><option value="Inside">Inside only</option><option value="Outside">Outside only</option><option value="Both" selected>Inside and outside (doubles side time)</option></select><span id="sides-hint" class="hint">Applies to the window minutes only</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="addons-h">
+<h3 id="addons-h">2. Add-ons and access</h3>
+<p class="hint">These are counted once, not doubled by the sides setting.</p>
+<div class="grid grid-2">
+<label>Screens (count)<input type="number" id="screens" inputmode="decimal" value="10" min="0" step="1" aria-describedby="screens-hint"><span id="screens-hint" class="hint"></span></label>
+<label>Minutes per screen<input type="number" id="screen-min" inputmode="decimal" value="3" min="0" step="1" aria-describedby="screen-min-hint"><span id="screen-min-hint" class="hint">Default 3 - example - use your own</span></label>
+<label>Tracks / sills (count)<input type="number" id="tracks" inputmode="decimal" value="10" min="0" step="1" aria-describedby="tracks-hint"><span id="tracks-hint" class="hint"></span></label>
+<label>Minutes per track / sill<input type="number" id="track-min" inputmode="decimal" value="4" min="0" step="1" aria-describedby="track-min-hint"><span id="track-min-hint" class="hint">Default 4 - example - use your own</span></label>
+<label>Second-storey windows (count)<input type="number" id="second" inputmode="decimal" value="4" min="0" step="1" aria-describedby="second-hint"><span id="second-hint" class="hint">Cannot exceed the windows entered above</span></label>
+<label>Extra ladder minutes per window<input type="number" id="ladder-min" inputmode="decimal" value="5" min="0" step="1" aria-describedby="ladder-min-hint"><span id="ladder-min-hint" class="hint">Default 5 - example - use your own</span></label>
+<label>Hard-water treatments (count)<input type="number" id="hardwater" inputmode="decimal" value="0" min="0" step="1" aria-describedby="hardwater-hint"><span id="hardwater-hint" class="hint"></span></label>
+<label>Minutes per treatment<input type="number" id="hardwater-min" inputmode="decimal" value="10" min="0" step="1" aria-describedby="hardwater-min-hint"><span id="hardwater-min-hint" class="hint">Default 10 - example - use your own</span></label>
+</div>
+</section>
+
+<section class="input-group" aria-labelledby="costs-h">
+<h3 id="costs-h">3. Crew, costs and price</h3>
+<div class="grid grid-2">
+<label>Crew size (1-3)<input type="number" id="crew" inputmode="decimal" value="1" min="1" max="3" step="1" aria-describedby="crew-hint"><span id="crew-hint" class="hint">People on site</span></label>
+<label>Hourly wage paid per worker ($)<input type="number" id="wage" inputmode="decimal" value="20" min="0" step="0.5" aria-describedby="wage-hint"><span id="wage-hint" class="hint">What you pay each worker per hour - example - use your own</span></label>
+<label>Payroll / overhead on wage (%)<input type="number" id="payroll" inputmode="decimal" value="15" min="0" max="100" step="1" aria-describedby="payroll-hint"><span id="payroll-hint" class="hint">Taxes, insurance, admin on top of wage - example - use your own</span></label>
+<label>Supplies / chemicals per job ($)<input type="number" id="supplies" inputmode="decimal" value="10" min="0" step="1" aria-describedby="supplies-hint"><span id="supplies-hint" class="hint">Products, consumables, wear - example - use your own</span></label>
+<label>Travel per job ($)<input type="number" id="travel" inputmode="decimal" value="5" min="0" step="1" aria-describedby="travel-hint"><span id="travel-hint" class="hint">Fuel and vehicle cost - example - use your own</span></label>
+<label>Target profit margin (% of price)<input type="number" id="margin" inputmode="decimal" value="30" min="0" max="94" step="1" aria-describedby="margin-hint"><span id="margin-hint" class="hint">Your profit as a share of the final price - example - use your own</span></label>
+<label>Minimum job price ($)<input type="number" id="minimum" inputmode="decimal" value="0" min="0" step="1" aria-describedby="minimum-hint"><span id="minimum-hint" class="hint">Floor price even if the calculated price is lower - example - use your own</span></label>
+<label>Round price up to nearest<select id="round-step" aria-describedby="round-step-hint"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select><span id="round-step-hint" class="hint">The final price is rounded up to this step</span></label>
+</div>
+</section>
+
+<section class="results-section" aria-labelledby="results-h">
+<h2 id="results-h">Results</h2>
+<div class="results-grid">
+<div class="result-card">
+<span class="result-label">Person-hours</span>
+<span class="result-value" id="r-hours">-</span>
+<span class="hint">all workers combined</span>
+</div>
+<div class="result-card">
+<span class="result-label">Crew hours on site</span>
+<span class="result-value" id="r-crew">-</span>
+<span class="hint">person-hours / crew</span>
+</div>
+<div class="result-card">
+<span class="result-label">Job cost</span>
+<span class="result-value" id="r-cost">-</span>
+</div>
+<div class="result-card">
+<span class="result-label">Price at margin</span>
+<span class="result-value" id="r-margin">-</span>
+</div>
+<div class="result-card highlight">
+<span class="result-label">Client price</span>
+<span class="result-value result-price" id="r-price">-</span>
+<span class="result-note" id="minimum-note" aria-live="polite"></span>
+</div>
+<div class="result-card">
+<span class="result-label">Effective price per window</span>
+<span class="result-value" id="r-window">-</span>
+<span class="hint">client price / windows entered</span>
+</div>
+</div>
+<div class="error-message" id="margin-error" role="alert" aria-live="assertive"></div>
+<button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+</section>
+
+<section class="cta-section" aria-labelledby="cta-h">
+<h3 id="cta-h">Doing deep cleans and move-outs as well?</h3>
+<p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel for Windows, $39) adds a room-by-room walkthrough, a client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+<div class="cta-links"><a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&utm_medium=window&utm_campaign=kit" class="btn-primary" target="_blank" rel="noopener">See the kit</a><a href="../" class="cta-secondary">Free deep clean price calculator</a></div>
+</section>
+    </section>
+
+<section class="content-section" aria-label="Pricing guide">
+<section>
+<h2>How window jobs are priced here</h2>
+<p>Each window type has a count and a minutes-per-side figure you can edit. The calculator multiplies count by minutes to get the minutes for one side, then applies the sides setting: Inside or Outside uses it once, Both doubles it. Screens, tracks and sills, second-storey ladder time and hard-water treatment are added once per item. The sides setting does not double them.</p>
+<p>Person-hours = total minutes / 60. Crew hours on site = person-hours / crew size. Cost = person-hours x hourly wage x (1 + payroll and overhead %) + supplies + travel. Price at margin = cost / (1 - margin). The client price is the higher of that and your minimum job price, rounded up to the step you choose. Effective price per window is the client price divided by the windows you entered.</p>
+<p>Example only: ten standard windows at 6 minutes a side, inside and out, is 120 minutes. Ten screens at 3 minutes add 30, for 2.5 hours. At $18 an hour with 10% overhead that is $49.50 of labor. With $6 supplies and $9 travel the cost is $64.50. At a 35% margin the price is $99.23, which rounds up to $100, or $10.00 per window.</p>
+</section>
+<section>
+<h2>Per-window vs per-hour pricing</h2>
+<p>Per-window pricing is easy to quote and easy for a client to understand. Its weakness is that windows take different amounts of time. A large picture window, a French door with many small panes and a skylight can all be one unit yet need very different time.</p>
+<p>Hourly pricing follows the work, but a client may want a fixed number before you start. This calculator gives you both views: the job price is built from hours, and the effective price per window shows what that works out to. If your per-window figure looks wrong for a particular window type, adjust that type's minutes, not just the total.</p>
+<p>A sensible habit is to quote per window or per job to the client, while using the hourly build here to check that your numbers still pay the people doing the work.</p>
+</section>
+<section>
+<h2>Ladders, second storeys and setup time</h2>
+<p>Windows above ground level take longer because you carry equipment, set it up, move it and pack it away. Enter the extra ladder minutes per second-storey window and the count of such windows. The count cannot exceed the windows you entered. The ladder time is applied once per window, even when both sides are cleaned.</p>
+<p>Include your own setup and travel time through your costs and your minimum price. Many window jobs are short, and the drive can be a large part of the visit. Your own equipment and training rules for work at height apply here. This page makes no claims about them.</p>
+</section>
+<section>
+<h2>Add-ons: screens, tracks, hard water - price them before you start</h2>
+<p>Screens, tracks and hard-water stains are the usual surprises. Each has its own count and minutes in the calculator, and each can be left at zero.</p>
+<ul>
+<li>Screens: removing, cleaning and refitting. Count the ones you will actually do.</li>
+<li>Tracks and sills: tell the client whether they are included, and do not assume yes.</li>
+<li>Hard water: stain treatment may not fully remove marks. Describe what you will attempt and do not promise a result.</li>
+</ul>
+<p>Check the windows before quoting, ideally with photos, and give the client the updated total before doing any extra work they ask for.</p>
+</section>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+  (function () {
+    'use strict';
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var n = parseFloat($(id).value); return isFinite(n) ? n : 0; }
+  function money(x) { return x === null || x === undefined ? 'N/A' : '$' + x.toFixed(2); }
+  function setText(id, t) { $(id).textContent = t; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function opts(list, sel) {
+    return list.map(function (v) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  }
+  function showErrors(msgs) {
+    var el = $('margin-error');
+    if (msgs.length) { el.textContent = msgs.join(' '); el.style.display = 'block'; }
+    else { el.textContent = ''; el.style.display = 'none'; }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+  function wireCopy(getText) {
+    var btn = $('copy-summary-btn');
+    btn.addEventListener('click', function () {
+      var text = getText();
+      function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy summary'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  }
+  function wireLive(ids, fn) {
+    ids.forEach(function (id) { var el = $(id); el.addEventListener('input', fn); el.addEventListener('change', fn); });
+  }
+
+  var KEYS = ['standard', 'french', 'picture', 'door', 'skylight'];
+  var IDS = ['sides','screens','screen-min','tracks','track-min','second','ladder-min','hardwater','hardwater-min','crew','wage','payroll','supplies','travel','margin','minimum','round-step'];
+  KEYS.forEach(function (k) { IDS.push('cnt-' + k); IDS.push('min-' + k); });
+  function readInputs() {
+    var counts = {}, mins = {};
+    KEYS.forEach(function (k) { counts[k] = val('cnt-' + k); mins[k] = val('min-' + k); });
+    return {
+      counts: counts, minutesPerSide: mins, sides: $('sides').value,
+      screens: val('screens'), screenMin: val('screen-min'), tracks: val('tracks'), trackMin: val('track-min'),
+      secondStorey: val('second'), ladderMin: val('ladder-min'), hardWater: val('hardwater'), hardWaterMin: val('hardwater-min'),
+      crew: val('crew'), wage: val('wage'), payrollPercent: val('payroll'), supplies: val('supplies'), travel: val('travel'),
+      marginPercent: val('margin'), minimumPrice: val('minimum'), roundStep: val('round-step') || 1
+    };
+  }
+  function update() {
+    var inp = readInputs();
+    var r = calculateAll(inp);
+    setText('r-hours', r.personHours.toFixed(2));
+    setText('r-crew', r.crewHours.toFixed(2));
+    setText('r-cost', money(r.cost));
+    setText('r-margin', money(r.priceAtMargin));
+    setText('r-price', money(r.clientPrice));
+    setText('r-window', r.pricePerWindow === null ? 'N/A' : money(r.pricePerWindow));
+    setText('minimum-note', r.minimumApplied ? '(minimum price applied)' : '');
+    var msgs = [];
+    if (r.marginError) msgs.push(r.marginError + '.');
+    if (Math.round(inp.secondStorey) > r.totalWindows) msgs.push('Second-storey windows are capped at the number of windows entered (' + r.totalWindows + ').');
+    showErrors(msgs);
+  }
+  wireLive(IDS, update);
+  wireCopy(function () { var i = readInputs(); return generateSummary(i, calculateAll(i)); });
+  update();
+
+  })();
+  </script>
+</body>
+</html>
