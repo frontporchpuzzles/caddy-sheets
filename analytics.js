@@ -47,7 +47,8 @@
     if (middle && event.button !== 1) return;
     const link = event.target.closest?.("a[href]");
     if (link && link.hostname === "puzzlefront.gumroad.com") {
-      send("kit_click", { placement: link.dataset.kitPlacement || "link" });
+      const starter = link.pathname.endsWith("/l/cleaning-quote-starter-sheet");
+      send(starter ? "starter_click" : "kit_click", { placement: link.dataset.kitPlacement || "link" });
     }
     if (middle) return;
     if (event.target.closest?.("#copy-summary-btn, #copy-summary")) send("copy_summary");
