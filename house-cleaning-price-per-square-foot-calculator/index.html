@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Cleaning Price Per Square Foot Calculator | Caddy Sheets</title>
+  <meta name="description" content="Estimate a house cleaning price per square foot from your own cleaning speed, wages and costs. See how bathroom and kitchen time affects the job price.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/house-cleaning-price-per-square-foot-calculator/">
+  <meta property="og:title" content="House Cleaning Price Per Square Foot Calculator | Caddy Sheets">
+  <meta property="og:description" content="Estimate a house cleaning price per square foot from your own cleaning speed, wages and costs. See how bathroom and kitchen time affects the job price.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/house-cleaning-price-per-square-foot-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .site-header nav { margin-bottom: 12px; }
+    .site-header nav a { color: inherit; }
+    .grid label, .grid input, .grid select { min-width: 0; }
+    .input-group > .hint { margin-bottom: 12px; }
+    .result-value { overflow-wrap: anywhere; }
+    .secondary-link { display: block; margin-top: 12px; color: var(--teal); }
+    #manual-summary { width: 100%; min-height: 12rem; font: inherit; }
+    #copy-fallback { margin-top: 12px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "House Cleaning Price Per Square Foot Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/house-cleaning-price-per-square-foot-calculator/",
+  "description": "Estimate a house cleaning price per square foot from your own cleaning speed, wages and costs. See how bathroom and kitchen time affects the job price.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the price per square foot calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the final client price by the square feet you plan to clean. The calculator also shows that rate with the same wage, fixed costs, margin, minimum and rounding rules but without the extra bathroom and kitchen minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I measure my own square feet per person-hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the square feet cleaned by the sum of the hours each cleaner worked. If you plan to add bathroom and kitchen time separately, subtract those extra minutes from the timed job before you calculate your base rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I switch to a room-by-room walkthrough?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a walkthrough when you cannot tell from the square footage how much work the rooms need. That can happen on a move-out with appliances to clean or in a home where clutter or buildup is concentrated in a few rooms."
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-HYVMDYVLX8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-HYVMDYVLX8', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: '/caddy-sheets/'
+    });
+  </script>
+  <script defer src="../analytics.js" data-calc="house-cleaning-price-per-square-foot-calculator"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Breadcrumb"><a href="../">All calculators</a></nav>
+      <h1>House Cleaning Price Per Square Foot Calculator</h1>
+      <p class="tagline">Turn your own cleaning speed into a job price.</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+      <section class="input-group" aria-labelledby="home-heading">
+        <h3 id="home-heading">1. Home &amp; Cleaning Speed</h3>
+        <p class="hint">Use only the area you'll clean. Replace the example production rates with your own timed rates. The calculator uses the rate for the clean type you select.</p>
+        <div class="grid grid-2">
+          <label>Home Square Feet to Clean (example)
+            <input id="squareFeet" type="number" min="0" step="any" value="2000" required>
+          </label>
+          <label>Clean Type
+            <select id="cleanType">
+              <option value="Standard" selected>Standard</option>
+              <option value="Deep">Deep</option>
+              <option value="Move-out">Move-out</option>
+            </select>
+          </label>
+          <label>Standard Sq Ft per Person-Hour (example)
+            <input id="rate-standard" type="number" min="0" step="any" value="1000" required>
+          </label>
+          <label>Deep Sq Ft per Person-Hour (example)
+            <input id="rate-deep" type="number" min="0" step="any" value="600" required>
+          </label>
+          <label>Move-out Sq Ft per Person-Hour (example)
+            <input id="rate-move-out" type="number" min="0" step="any" value="500" required>
+          </label>
+          <label>Condition (adjusts base time)
+            <select id="condition">
+              <option value="Light">Light (0.85x)</option>
+              <option value="Normal" selected>Normal (1.0x)</option>
+              <option value="Heavy">Heavy (1.4x)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="input-group" aria-labelledby="extras-heading">
+        <h3 id="extras-heading">2. Extra Bathroom &amp; Kitchen Time</h3>
+        <p class="hint">Count only rooms that need time beyond your base rate. Enter zero if that work is already included. Counts and minutes below are examples.</p>
+        <div class="grid grid-2">
+          <label>Bathroom Count
+            <input id="bathrooms" type="number" min="0" step="1" value="2" required>
+          </label>
+          <label>Extra Minutes per Bathroom
+            <input id="bathroomMinutes" type="number" min="0" step="any" value="15" required>
+          </label>
+          <label>Kitchen Count
+            <input id="kitchens" type="number" min="0" step="1" value="1" required>
+          </label>
+          <label>Extra Minutes per Kitchen
+            <input id="kitchenMinutes" type="number" min="0" step="any" value="20" required>
+          </label>
+        </div>
+      </section>
+
+      <section class="input-group" aria-labelledby="crew-heading">
+        <h3 id="crew-heading">3. Crew &amp; Costs</h3>
+        <p class="hint">Example values - use your own costs and pricing rules.</p>
+        <div class="grid grid-2">
+          <label>Crew Size
+            <select id="crewSize">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+          <label>Hourly Wage per Worker ($)
+            <input id="wage" type="number" min="0" step="any" value="20" required>
+          </label>
+          <label>Payroll / Overhead (% of wage)
+            <input id="payrollPercent" type="number" min="0" step="any" value="15" required>
+          </label>
+          <label>Supplies and Chemicals per Job ($)
+            <input id="supplies" type="number" min="0" step="any" value="10" required>
+          </label>
+          <label>Travel per Job ($)
+            <input id="travel" type="number" min="0" step="any" value="5" required>
+          </label>
+          <label>Target Profit Margin (% of price)
+            <input id="marginPercent" type="number" min="0" step="any" value="30" required>
+          </label>
+          <label>Minimum Job Price ($)
+            <input id="minimumPrice" type="number" min="0" step="any" value="0" required>
+          </label>
+          <label>Round Up to Nearest
+            <select id="roundStep">
+              <option value="1">$1</option>
+              <option value="5" selected>$5</option>
+              <option value="10">$10</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">Total Person-Hours</span>
+            <span class="result-value" data-result="personHours">-</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Crew Hours on Site</span>
+            <span class="result-value" data-result="crewHours">-</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Job Cost</span>
+            <span class="result-value" data-result="cost">-</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Price at Margin</span>
+            <span class="result-value" data-result="priceAtMargin">-</span>
+          </div>
+          <div class="result-card highlight">
+            <span class="result-label">Client Price</span>
+            <span class="result-value" data-result="clientPrice">-</span>
+            <span class="result-note" id="minimum-note" aria-live="polite"></span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Effective Price per Sq Ft</span>
+            <span class="result-value" data-result="effectivePerSqFt">-</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Price per Sq Ft Without Room Extras</span>
+            <span class="result-value" data-result="withoutExtrasPerSqFt">-</span>
+          </div>
+        </div>
+        <div class="error-message" id="calculator-error" role="alert"></div>
+        <button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+        <span id="copy-status" class="hint" role="status"></span>
+        <div id="copy-fallback" hidden>
+          <label for="manual-summary">Copy the selected text manually.</label>
+          <textarea id="manual-summary" readonly></textarea>
+        </div>
+      </section>
+
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <h3 id="cta-heading">Pricing neglected homes and move-outs?</h3>
+        <p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel, also works in Google Sheets, $39) adds a room-by-room walkthrough, a client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+        <a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=calc-house&amp;utm_campaign=kit" class="btn-primary" data-kit-placement="call-to-action">See the kit</a>
+        <a href="../" class="secondary-link">Free deep clean price calculator</a>
+      </section>
+    </section>
+
+    <div class="content-section">
+      <section>
+        <h2>How the price per square foot is calculated</h2>
+        <p>Divide the square feet by your rate for the clean type you picked. Multiply those base hours by the condition factor, then add the extra bathroom and kitchen minutes divided by 60. That gives you person-hours. Divide by crew size to estimate time on site. For example, four person-hours is about two hours on site for two cleaners if they can split the work evenly.</p>
+        <p>Multiply the person-hours by the hourly wage and by (1 + payroll and overhead as a decimal). Add supplies and travel to get job cost. Divide cost by (1 - margin as a decimal) to get your price at margin. In an example with $90 in costs and a 25% margin, that's $90 divided by 0.75, or $120. Take the higher of that price and your job minimum, then round up to the increment you chose.</p>
+        <p>Divide the final client price by the square feet you plan to clean. The calculator also shows that rate with the same wage, fixed costs, margin, minimum and rounding rules but without the extra bathroom and kitchen minutes.</p>
+      </section>
+
+      <section>
+        <h2>Measuring your own sq ft per hour</h2>
+        <p>Divide the square feet cleaned by the sum of the hours each cleaner worked. If you plan to add bathroom and kitchen time separately, subtract those extra minutes from the timed job before you calculate your base rate.</p>
+        <p>Start with jobs in normal condition and keep separate notes for standard, deep and move-out cleans. Record the area you actually cleaned, not the full area on the listing if the basement or spare rooms were skipped. Write down what was included, especially work inside ovens or cabinets. Use jobs with the same scope to set your rate. After the next few jobs, compare your estimate with the hours you paid for and revise the rate if you're consistently off.</p>
+      </section>
+
+      <section>
+        <h2>Where square-foot pricing goes wrong</h2>
+        <p>Two homes with the same floor area can take different amounts of time. A second bathroom adds another toilet, sink and shower even if it doesn't add much floor space. A kitchen with grease on the backsplash may need more time at the counter than on the floor. Enter extra minutes for work that isn't in your base rate. If your timed rate already includes it, adding minutes again counts it twice.</p>
+        <p>The condition setting changes base hours only. Adjust the room minutes separately if one kitchen needs extra scrubbing. Clutter can slow you down before you even start cleaning. Find out what the client will clear and what they expect you to move. If the minimum or rounding makes both prices per square foot the same, the extra work still takes time and shows up in your job cost.</p>
+      </section>
+
+      <section>
+        <h2>When to switch to a room-by-room walkthrough</h2>
+        <p>Use a walkthrough when you cannot tell from the square footage how much work the rooms need. That can happen on a move-out with appliances to clean or in a home where clutter or buildup is concentrated in a few rooms.</p>
+        <p>On the walkthrough, write down which rooms you'll clean and estimate minutes for each one. List agreed extras separately and put exclusions in writing. If the client asks for something outside that scope on the day, price the change and get their approval before doing it.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a> &middot; <a href="../cleaning-business-hourly-rate-calculator/">Cleaning business hourly rate</a> &middot; <a href="../post-construction-cleaning-calculator/">Post-construction cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+      <p><a href="../guides/">Guides</a> &middot; <a href="../privacy/">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+    const get = id => document.getElementById(id);
+    const calculator = document.querySelector('.calculator-section');
+    const outputs = calculator.querySelectorAll('[data-result]');
+    const copyButton = get('copy-summary-btn');
+    const copyStatus = get('copy-status');
+    const fallback = get('copy-fallback');
+    const manual = get('manual-summary');
+    const numericFields = ['squareFeet', 'bathrooms', 'bathroomMinutes', 'kitchens', 'kitchenMinutes',
+      'wage', 'payrollPercent', 'supplies', 'travel', 'marginPercent', 'minimumPrice'];
+    let summary = '';
+
+    function update() {
+      const cleanType = get('cleanType').value;
+      const inputs = Object.fromEntries(numericFields.map(id => [id, get(id).valueAsNumber]));
+      Object.assign(inputs, {
+        cleanType,
+        rate: get('rate-' + cleanType.toLowerCase()).valueAsNumber,
+        condition: get('condition').value,
+        crewSize: Number(get('crewSize').value),
+        roundStep: Number(get('roundStep').value)
+      });
+      const result = calculateAll(inputs);
+      const error = get('calculator-error');
+      error.textContent = result.error || '';
+      error.style.display = result.error ? 'block' : '';
+      for (const output of outputs) {
+        const key = output.dataset.result;
+        output.textContent = result.error ? '-' : formatResult(key, result[key]);
+      }
+      get('minimum-note').textContent = result.minimumApplied
+        ? 'Your job minimum was used before rounding.' : '';
+      summary = result.error ? '' : generateSummary(inputs, result);
+      copyButton.disabled = !!result.error;
+      copyStatus.textContent = '';
+      fallback.hidden = true;
+      manual.value = '';
+    }
+
+    calculator.addEventListener('input', event => {
+      if (event.target.matches('input, select')) update();
+    });
+    copyButton.addEventListener('click', async () => {
+      const text = summary;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (summary === text) {
+          fallback.hidden = true;
+          copyStatus.textContent = 'Summary copied.';
+        }
+      } catch {
+        if (summary === text) {
+          fallback.hidden = false;
+          manual.value = text;
+          manual.focus();
+          manual.select();
+        }
+      }
+    });
+    update();
+  </script>
+</body>
+</html>

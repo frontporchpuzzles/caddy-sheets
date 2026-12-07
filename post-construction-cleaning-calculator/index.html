@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-Construction Cleaning Price Calculator (Rough, Final, Touch-up) | Caddy Sheets</title>
+  <meta name="description" content="Estimate rough, final or touch-up cleaning from square feet, setup time and add-ons. Enter your own wages, job costs and margin to build a quote.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/post-construction-cleaning-calculator/">
+  <meta property="og:title" content="Post-Construction Cleaning Price Calculator (Rough, Final, Touch-up) | Caddy Sheets">
+  <meta property="og:description" content="Estimate rough, final or touch-up cleaning from square feet, setup time and add-ons. Enter your own wages, job costs and margin to build a quote.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/post-construction-cleaning-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .site-header nav { margin-bottom: 12px; }
+    .site-header nav a { color: inherit; }
+    .group-hint { margin-bottom: 12px; }
+    .grid input, .grid select { min-width: 0; width: 100%; }
+    .result-value { overflow-wrap: anywhere; }
+    .error-message:not(:empty) { display: block; }
+    #summary-text { width: 100%; margin-top: 8px; font: inherit; }
+    .secondary-link { display: block; margin-top: 12px; color: var(--teal); }
+    .content-section section h2 { color: var(--teal); font-size: 1.25rem; margin-bottom: 12px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Post-Construction Cleaning Price Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/post-construction-cleaning-calculator/",
+  "description": "Estimate rough, final or touch-up cleaning from square feet, setup time and add-ons. Enter your own wages, job costs and margin to build a quote.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I estimate labor for a post-construction clean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the square footage by your cleaning speed in square feet per person-hour. Add time for extras and setup to get the total person-hours for that phase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I quote more than one cleaning phase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run a separate estimate for each phase and copy each summary. Split shared costs across the phases or include them once so you do not charge them twice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I agree on with the builder before cleaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Confirm which areas are ready, how the crew gets in, where power and water are available, who handles debris and who signs off on the clean."
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-HYVMDYVLX8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-HYVMDYVLX8', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: '/caddy-sheets/'
+    });
+  </script>
+  <script defer src="../analytics.js" data-calc="post-construction-cleaning-calculator"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Breadcrumb"><a href="../">All calculators</a></nav>
+      <h1>Post-Construction Cleaning Price Calculator</h1>
+      <p class="tagline">Rough, Final and Touch-up Estimates</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="calculator-section" aria-labelledby="calculator-heading">
+    <h2 id="calculator-heading">Calculator</h2>
+    <div id="inputs">
+    <section class="input-group" aria-labelledby="phase-heading">
+      <h3 id="phase-heading">1. Phase and visits</h3>
+      <p class="hint group-hint">Quote one phase at a time. Enter the area and extras for all visits in that phase. Setup minutes are time on the clock for the whole crew.</p>
+      <div class="grid grid-2">
+        <label><span>Area (sq ft)</span><input id="squareFeet" type="number" value="2000" min="0.01" step="any" required></label>
+        <label><span>Cleaning phase</span><select id="phase"><option value="Rough">Rough</option><option value="Final" selected>Final</option><option value="Touch-up">Touch-up</option></select></label>
+        <label><span>Rough example rate (sq ft per person-hour)</span><input id="rate-Rough" type="number" value="1200" min="0.01" step="any" required></label>
+        <label><span>Final example rate (sq ft per person-hour)</span><input id="rate-Final" type="number" value="500" min="0.01" step="any" required></label>
+        <label><span>Touch-up example rate (sq ft per person-hour)</span><input id="rate-Touch-up" type="number" value="1500" min="0.01" step="any" required></label>
+        <label><span>Number of visits (1-3)</span><select id="visits"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label><span>Setup minutes per visit</span><input id="setupMinutes" type="number" value="30" min="0" step="any" required></label>
+        <label><span>Crew size (1-4)</span><select id="crewSize"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+      </div>
+    </section>
+    <section class="input-group" aria-labelledby="extras-heading">
+      <h3 id="extras-heading">2. Extras</h3>
+      <p class="hint group-hint">Add only work that is not already in your square-foot estimate. The minutes shown are example allowances.</p>
+      <div class="grid grid-2">
+        <label><span>Windows (count)</span><input id="windows" type="number" value="0" min="0" step="1" required></label>
+        <label><span>Minutes per window</span><input id="windowMinutes" type="number" value="8" min="0" step="any" required></label>
+        <label><span>Window tracks (count, 4 min each)</span><input id="tracks" type="number" value="0" min="0" step="1" required></label>
+        <label><span>Sticker, paint or adhesive spots (count, 3 min each)</span><input id="residue" type="number" value="0" min="0" step="1" required></label>
+        <label><span>Fixtures and cabinet interiors (count, 6 min each)</span><input id="fixtures" type="number" value="0" min="0" step="1" required></label>
+        <label><span>Floor area needing scrubbing (sq ft)</span><input id="scrubFeet" type="number" value="0" min="0" step="any" required></label>
+        <label><span>Scrubbing minutes per 100 sq ft</span><input id="scrubMinutes" type="number" value="10" min="0" step="any" required></label>
+      </div>
+    </section>
+    <section class="input-group" aria-labelledby="costs-heading">
+      <h3 id="costs-heading">3. Costs and pricing</h3>
+      <p class="hint group-hint">The starting values are examples. Use your own wage, expenses and margin. Enter expenses for all visits combined.</p>
+      <div class="grid grid-2">
+        <label><span>Hourly wage per cleaner ($)</span><input id="wage" type="number" value="20" min="0" step="any" required></label>
+        <label><span>Payroll / overhead on wage (%)</span><input id="payrollPercent" type="number" value="15" min="0" step="any" required></label>
+        <label><span>Supplies and chemicals per job ($)</span><input id="supplies" type="number" value="10" min="0" step="any" required></label>
+        <label><span>Travel per job ($)</span><input id="travel" type="number" value="5" min="0" step="any" required></label>
+        <label><span>Debris haul-away per job ($)</span><input id="haul" type="number" value="0" min="0" step="any" required></label>
+        <label><span>Equipment or rental per job ($)</span><input id="rental" type="number" value="0" min="0" step="any" required></label>
+        <label><span>Target profit margin (%)</span><input id="marginPercent" type="number" value="30" min="0" step="any" required></label>
+        <label><span>Minimum job price ($)</span><input id="minimumPrice" type="number" value="0" min="0" step="any" required></label>
+        <label><span>Round up to nearest</span><select id="roundStep"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select></label>
+      </div>
+    </section>
+    </div>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results <span id="result-phase"></span></h2>
+      <div class="results-grid">
+        <div class="result-card">
+          <span class="result-label">Person-hours for this phase</span>
+          <span class="result-value" id="result-personHours">N/A</span>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Crew days (8 hours)</span>
+          <span class="result-value" id="result-crewDays">N/A</span>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Job cost</span>
+          <span class="result-value" id="result-cost">N/A</span>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Price at margin</span>
+          <span class="result-value" id="result-priceAtMargin">N/A</span>
+        </div>
+        <div class="result-card highlight">
+          <span class="result-label">Client price</span>
+          <span class="result-value result-price" id="result-clientPrice">N/A</span>
+          <span class="result-note" id="minimum-note"></span>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Price per sq ft</span>
+          <span class="result-value" id="result-pricePerSquareFoot">N/A</span>
+        </div>
+      </div>
+      <div class="error-message" id="input-error" role="alert"></div>
+      <button type="button" class="btn-secondary" id="copy-summary">Copy summary</button>
+      <p class="hint" id="copy-status" role="status"></p>
+      <div id="manual-copy" hidden>
+        <label for="summary-text">Summary text</label>
+        <textarea id="summary-text" rows="6" readonly></textarea>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <h3 id="cta-heading">Quoting residential deep cleans too?</h3>
+      <p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel, also works in Google Sheets, $39) adds a room-by-room walkthrough, a client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+      <a class="btn-primary" href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=calc-post&amp;utm_campaign=kit" data-kit-placement="call-to-action">See the kit</a>
+      <a class="secondary-link" href="../">Free deep clean price calculator</a>
+    </section>
+  </section>
+
+  <div class="content-section">
+    <section aria-labelledby="price-guide">
+      <h2 id="price-guide">How the price is built for each phase</h2>
+      <p>Divide the square footage by your cleaning speed in square feet per person-hour. Add time for extras and setup to get the total person-hours for that phase. If your numbers come from an earlier job, divide its cleaned area by the hours all cleaners spent on the base work. Leave out any tasks you plan to count as extras here.</p>
+      <p>Setup time counts once per visit for each cleaner. For example, two cleaners setting up for 30 minutes on each of two visits add two person-hours. Divide total person-hours by crew size, then by eight, to get crew days. That's a measure of work, not the number of dates you need to book.</p>
+      <p>Multiply person-hours by the hourly wage and add payroll and overhead as a percentage of that labor bill. Then add supplies, travel, haul-away and rental costs. Divide that total by one minus your target margin as a decimal. For example, $100 in costs at a 20% margin means $100 divided by 0.80, or $125. The calculator takes the higher of that price and your minimum, then rounds up to your chosen increment. Price per square foot is the rounded quote divided by the area you entered.</p>
+    </section>
+    <section aria-labelledby="phase-guide">
+      <h2 id="phase-guide">Rough vs final vs touch-up cleans</h2>
+      <p>A rough clean can mean clearing agreed debris and getting the space ready for the next trade. A final clean can include fine dust on finished surfaces, glass and floors before the builder walks the site. A touch-up is a return for spots that need attention after the remaining repairs. Walk the affected rooms rather than entering the entire building again if only a few rooms need work.</p>
+      <p>Run a separate estimate for each phase and copy each summary. Split shared costs across the phases or include them once so you do not charge them twice. Visits in the calculator add setup time. They do not multiply the area or extras. If an area needs a second pass within the same phase, allow for the extra time in your production rate.</p>
+    </section>
+    <section aria-labelledby="extras-guide">
+      <h2 id="extras-guide">Dust, stickers, paint and the extras that add hours</h2>
+      <p>Look at a few window tracks and cabinet interiors before setting the rate. Dust caught in a track takes different work from dust on a sill. Count the panes and tracks you agreed to clean separately, and measure only the floor area that needs scrubbing. For stickers and paint spots, check what the finish can tolerate before promising removal. If a sample takes longer than the example allowance, lower your phase rate to include the extra time or quote that work separately.</p>
+    </section>
+    <section aria-labelledby="builder-guide">
+      <h2 id="builder-guide">What to agree with the builder before you start</h2>
+      <p>Confirm which areas are ready, how the crew gets in, where power and water are available, who handles debris and who signs off on the clean. Ask where the crew can unload and which rooms are still in use by trades. Write down whether debris goes in the builder's bin or leaves with your crew. If it leaves with you, check the disposal fee and include loading time in your labor estimate.</p>
+      <p>Set a time to walk the completed areas with the person who can approve the work. Name the rooms and tasks you included, then write down exclusions such as exterior glass or another clean after trades return. If a room is not ready on the agreed date, decide who calls the crew back and how you will price that return.</p>
+    </section>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a> &middot; <a href="../cleaning-business-hourly-rate-calculator/">Cleaning business hourly rate</a> &middot; <a href="../house-cleaning-price-per-square-foot-calculator/">House cleaning price per square foot</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+      <p><a href="../guides/">Guides</a> &middot; <a href="../privacy/">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+    "use strict";
+    const byId = id => document.getElementById(id);
+    const inputs = byId("inputs");
+    const copy = byId("copy-summary");
+    const status = byId("copy-status");
+    const keys = ["squareFeet", "visits", "setupMinutes", "crewSize", "windows", "windowMinutes",
+      "tracks", "residue", "fixtures", "scrubFeet", "scrubMinutes", "wage", "payrollPercent",
+      "supplies", "travel", "haul", "rental", "marginPercent", "minimumPrice", "roundStep"];
+    const resultKeys = ["personHours","crewDays","cost","priceAtMargin","clientPrice","pricePerSquareFoot"];
+    let summary = "";
+
+    function updateResults() {
+      const phase = byId("phase").value;
+      const rate = "rate-" + phase;
+      const invalid = [rate, ...keys].map(byId).find(el => !el.validity.valid);
+      const values = Object.fromEntries(keys.map(key => [key, Number(byId(key).value)]));
+      const i = { ...values, phase, rate: Number(byId(rate).value) };
+      let error = invalid ? "Check the value for " + invalid.labels[0].querySelector("span").textContent + "." : "";
+      let r = error ? null : calculateAll(i);
+      if (r && resultKeys.some(key => r[key] !== null && !Number.isFinite(r[key]))) {
+        error = "These values are too large to calculate. Check your inputs.";
+        r = null;
+      }
+      byId("result-phase").textContent = "- " + phase;
+      for (const key of resultKeys) {
+        byId("result-" + key).textContent = !r ? "N/A" :
+          key === "personHours" || key === "crewDays" ? r[key].toFixed(2) : formatMoney(r[key]);
+      }
+      byId("minimum-note").textContent = r && r.minimumApplied ? "Minimum price applied." : "";
+      byId("input-error").textContent = error || (r && r.marginError) || "";
+      copy.disabled = !r || !!r.marginError;
+      summary = copy.disabled ? "" : generateSummary(i, r);
+      byId("manual-copy").hidden = true;
+      status.textContent = "";
+    }
+
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        status.textContent = "Summary copied.";
+      } catch {
+        const field = byId("summary-text");
+        byId("manual-copy").hidden = false;
+        field.value = summary;
+        field.focus();
+        field.select();
+        if (document.execCommand("copy")) {
+          byId("manual-copy").hidden = true;
+          copy.focus();
+          status.textContent = "Summary copied.";
+        } else {
+          status.textContent = "Copy the selected summary text.";
+        }
+      }
+    });
+
+    inputs.addEventListener("input", updateResults);
+    inputs.addEventListener("change", updateResults);
+    updateResults();
+  </script>
+</body>
+</html>

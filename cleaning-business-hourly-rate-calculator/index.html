@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleaning Business Hourly Rate Calculator (What to Charge Per Hour) | Caddy Sheets</title>
+  <meta name="description" content="Work out what to charge per hour for cleaning using your own pay, billable hours, supplies and fixed costs. See a two-cleaner rate and price a flat-rate job.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/cleaning-business-hourly-rate-calculator/">
+  <meta property="og:title" content="Cleaning Business Hourly Rate Calculator (What to Charge Per Hour) | Caddy Sheets">
+  <meta property="og:description" content="Work out what to charge per hour for cleaning using your own pay, billable hours, supplies and fixed costs. See a two-cleaner rate and price a flat-rate job.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/cleaning-business-hourly-rate-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .site-header a { color: inherit; }
+    main.container { padding-block: 24px 40px; }
+    .calculator-section > h2 { margin-bottom: 12px; }
+    .grid [hidden] { display: none; }
+    .grid > label, .grid input, .grid select { min-width: 0; }
+    .result-value, .arithmetic { overflow-wrap: anywhere; }
+    .arithmetic { padding-left: 24px; margin: 8px 0 16px; }
+    .results-section h3 { margin: 16px 0 6px; }
+    .cta-link { display: block; margin-top: 12px; color: var(--teal); }
+    #summary-text { display: block; width: 100%; font: inherit; padding: 8px; }
+    #summary-fallback[hidden] { display: none; }
+    .content-section section h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 12px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cleaning Business Hourly Rate Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate an hourly rate at my target profit margin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide your cost per billable hour by one minus your target margin as a decimal. In an example where the cost is $30 per hour and the target margin is 25%, the rate is $30 divided by 0.75, or $40 per hour."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What counts as non-billable time for a cleaning business?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Count work you do but don't charge for separately, such as driving between jobs, writing quotes or restocking supplies."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I turn my cleaning rate into a flat-rate quote?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply crew hours on site by the number of cleaners to get person-hours. Multiply those hours by your true cost per billable hour, then add job costs that aren't already covered. Divide by one minus the margin. Use the higher of that price and your minimum, then round up by your chosen increment."
+        }
+      }
+    ]
+  }
+  </script>
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-HYVMDYVLX8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-HYVMDYVLX8', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: '/caddy-sheets/'
+    });
+  </script>
+  <script defer src="../analytics.js" data-calc="cleaning-business-hourly-rate-calculator"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Calculators"><a href="../">All calculators</a></nav>
+      <h1>Cleaning Business Hourly Rate Calculator</h1>
+      <p class="tagline">What to charge per hour based on your own costs</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+      <section class="input-group" aria-labelledby="pay-heading">
+        <h3 id="pay-heading">1. Pay and working hours</h3>
+        <p class="hint">All starting values are examples - use your own.</p>
+        <div class="grid grid-2">
+          <label for="mode">Pay basis
+            <select id="mode">
+              <option value="wage">Hourly wage per cleaner</option>
+              <option value="owner">Owner's annual take-home pay</option>
+            </select>
+          </label>
+          <label for="wage" id="wage-label">Hourly wage per cleaner ($)
+            <input id="wage" type="number" min="0" step="any" value="20">
+          </label>
+          <label for="ownerPay" id="owner-pay-label" hidden>Target annual take-home pay ($)
+            <input id="ownerPay" type="number" min="0" step="any" value="36000">
+          </label>
+          <label for="weeklyHours">Billable cleaning hours per week per cleaner
+            <input id="weeklyHours" type="number" min="0" max="168" step="any" value="30">
+            <span class="hint">Example: 30 hours</span>
+          </label>
+          <label for="weeks">Weeks worked per year
+            <input id="weeks" type="number" min="0" max="52" step="any" value="48">
+            <span class="hint">Example: 48 weeks</span>
+          </label>
+          <label for="unpaid">Non-billable (unpaid by clients) share of paid time (%)
+            <input id="unpaid" type="number" min="0" step="any" value="20" aria-describedby="unpaid-hint">
+            <span id="unpaid-hint" class="hint">Example: 20% of all work hours go to travel between jobs, quotes or admin.</span>
+          </label>
+        </div>
+      </section>
+      <section class="input-group" aria-labelledby="cost-heading">
+        <h3 id="cost-heading">2. Costs and margin</h3>
+        <p class="hint">Example amounts - use your own. Enter the costs one cleaner's billable hours need to cover.</p>
+        <div class="grid grid-2">
+          <label for="payroll">Payroll or self-employment tax and insurance (% on pay)
+            <input id="payroll" type="number" min="0" step="any" value="15" aria-describedby="payroll-hint">
+            <span id="payroll-hint" class="hint">An allowance added to wage or owner pay. Use your own estimate, not a tax rate for this calculator to apply.</span>
+          </label>
+          <label for="monthlyCosts">Monthly fixed costs ($)
+            <input id="monthlyCosts" type="number" min="0" step="any" value="250" aria-describedby="fixed-hint">
+            <span id="fixed-hint" class="hint">Add phone, software, vehicle costs and any insurance not already in the pay allowance.</span>
+          </label>
+          <label for="hourlySupplies">Supplies per billable hour ($)
+            <input id="hourlySupplies" type="number" min="0" step="any" value="2">
+          </label>
+          <label for="margin">Target profit margin (% of price)
+            <input id="margin" type="number" min="0" step="any" value="30" aria-describedby="margin-hint">
+            <span id="margin-hint" class="hint">Must be below 95%.</span>
+          </label>
+        </div>
+      </section>
+      <section class="input-group" aria-labelledby="job-heading">
+        <h3 id="job-heading">3. Try a flat-rate job quote</h3>
+        <p class="hint">Uses the pay, overhead and margin above. All starting values are examples - use your own.</p>
+        <div class="grid grid-2">
+          <label for="jobHours">Hours on site
+            <input id="jobHours" type="number" min="0" step="any" value="2">
+          </label>
+          <label for="crew">Cleaners on the job (1-4)
+            <input id="crew" type="number" min="1" max="4" step="1" value="2">
+          </label>
+          <label for="jobSupplies">Extra supplies per job ($)
+            <input id="jobSupplies" type="number" min="0" step="any" value="10">
+            <span class="hint">Products or chemicals not included in supplies per billable hour.</span>
+          </label>
+          <label for="travel">Travel per job ($)
+            <input id="travel" type="number" min="0" step="any" value="5">
+            <span class="hint">Fuel or vehicle costs not already included above.</span>
+          </label>
+          <label for="minimum">Minimum job price ($)
+            <input id="minimum" type="number" min="0" step="any" value="0">
+          </label>
+          <label for="roundStep">Round up to nearest ($)
+            <select id="roundStep">
+              <option value="1">$1</option>
+              <option value="5" selected>$5</option>
+              <option value="10">$10</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <noscript><p>Turn on JavaScript to calculate your rate.</p></noscript>
+        <p class="error-message" id="rate-error" role="alert"></p>
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">True cost per billable hour</span>
+            <output class="result-value" id="costPerHour">-</output>
+          </div>
+          <div class="result-card highlight">
+            <span class="result-label">Hourly rate to charge</span>
+            <output class="result-value" id="hourlyRate">-</output>
+            <span class="hint">Per cleaner</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Two-person team rate</span>
+            <output class="result-value" id="teamRate">-</output>
+            <span class="hint">Per hour on site</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Implied annual revenue</span>
+            <output class="result-value" id="annualRevenue">-</output>
+            <span class="hint">One cleaner's billable hours, before expenses</span>
+          </div>
+        </div>
+        <h3>Hourly rate arithmetic</h3>
+        <ol id="rate-math" class="arithmetic"></ol>
+        <p class="hint">Calculations use unrounded amounts. The team rate assumes two cleaners with the same cost per billable hour.</p>
+
+        <h3>Flat-rate job quote</h3>
+        <p class="error-message" id="job-error" role="alert"></p>
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">Job cost</span>
+            <output class="result-value" id="cost">-</output>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Price at margin</span>
+            <output class="result-value" id="priceAtMargin">-</output>
+          </div>
+          <div class="result-card highlight">
+            <span class="result-label">Client price</span>
+            <output class="result-value" id="clientPrice">-</output>
+            <span class="result-note" id="minimum-note" aria-live="polite"></span>
+          </div>
+        </div>
+        <ol id="job-math" class="arithmetic"></ol>
+        <button type="button" id="copy-summary-btn" class="btn-secondary" disabled>Copy summary</button>
+        <p class="hint" id="copy-status" role="status"></p>
+        <div id="summary-fallback" hidden>
+          <label for="summary-text">Summary text</label>
+          <textarea id="summary-text" rows="8" readonly></textarea>
+        </div>
+      </section>
+
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <h3 id="cta-heading">Quoting deep cleans and move-outs as flat prices?</h3>
+        <p>The Deep-Clean Walkthrough &amp; Quote Kit (Excel, also works in Google Sheets, $39) adds a room-by-room walkthrough, client scope with a Not included list, day-of change approvals and an estimate-vs-actual log.</p>
+        <a href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=calc-cleaning&amp;utm_campaign=kit" class="btn-primary" data-kit-placement="call-to-action">See the kit</a>
+        <a href="../" class="cta-link">Free deep clean price calculator</a>
+      </section>
+    </section>
+
+    <div class="content-section">
+      <section>
+        <h2>How the hourly rate is built</h2>
+        <p>Multiply billable hours per week by the weeks you plan to work. That gives you annual billable hours for one cleaner. In wage mode, divide billable hours by the share of time that's billable to get total hours worked, then multiply by the hourly wage. In owner mode, start with the yearly take-home amount you want instead. The calculator adds your tax and insurance allowance on top of that amount. It doesn't work out what tax you owe.</p>
+        <p>Add twelve months of fixed costs and enough supplies to cover the billable hours. Divide that annual total, including pay and the allowance, by annual billable hours to get your true cost per billable hour. If several cleaners share overhead such as software, assign one cleaner's share here rather than counting the whole bill for each cleaner.</p>
+        <p>Divide your cost per billable hour by one minus your target margin as a decimal. In an example where the cost is $30 per hour and the target margin is 25%, the rate is $30 divided by 0.75, or $40 per hour. Adding 25% to cost would give $37.50 instead. That's a markup on cost, not a 25% margin on the price.</p>
+      </section>
+      <section>
+        <h2>Why billable hours are fewer than hours worked</h2>
+        <p>Count work you do but don't charge for separately, such as driving between jobs, writing quotes or restocking supplies. As an example, if one person logs 40 working hours and bills for 32, the non-billable share is 8 divided by 40, or 20%. Use total work time as the denominator. In owner mode, changing that share changes the hours you expect to work, not the annual pay target. If those extra hours leave less time to clean, lower your billable hours as well.</p>
+      </section>
+      <section>
+        <h2>Hourly pricing vs flat-rate quotes</h2>
+        <p>An hourly price can work when you can't tell how long a place will take. Tell the client whether the rate is per cleaner or for the whole crew. If they have a spending limit, agree on which rooms to do first and when you'll stop. A flat price gives the client a total up front, but you absorb extra time if you underestimate the work in the agreed scope.</p>
+        <p>Multiply crew hours on site by the number of cleaners to get person-hours. Multiply those hours by your true cost per billable hour, then add job costs that aren't already covered. Divide by one minus the margin. Use the higher of that price and your minimum, then round up by your chosen increment.</p>
+      </section>
+      <section>
+        <h2>Re-checking your rate when costs change</h2>
+        <p>When wages rise, a vehicle bill changes or you lose a regular booking, update the input that changed. Compare your expected billable hours with what you actually invoiced. If you're using less of the week for paid cleaning than you planned, rerun the calculation with fewer billable hours before quoting the next job. Annual revenue here is the calculated rate times billable hours, not a forecast of bookings or take-home pay.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a> &middot; <a href="../house-cleaning-price-per-square-foot-calculator/">House cleaning price per square foot</a> &middot; <a href="../post-construction-cleaning-calculator/">Post-construction cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+      <p><a href="../guides/">Guides</a> &middot; <a href="../privacy/">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+    const byId = id => document.getElementById(id);
+    const copyButton = byId('copy-summary-btn');
+    const modeField = byId('mode');
+    const fields = [...document.querySelectorAll('.input-group input, .input-group select:not(#mode)')];
+    let summary = '';
+
+    function showError(id, error) {
+      byId(id).textContent = error || '';
+      byId(id).style.display = error ? 'block' : 'none';
+    }
+
+    function showValues(keys, values) {
+      for (const key of keys) byId(key).textContent = values.error ? '-' : money(values[key]);
+    }
+
+    function showSteps(id, steps) {
+      byId(id).replaceChildren(...steps.map(step => {
+        const li = document.createElement('li');
+        li.textContent = step;
+        return li;
+      }));
+    }
+
+    function update() {
+      const input = { mode: modeField.value };
+      const owner = input.mode === 'owner';
+      byId('wage-label').hidden = owner;
+      byId('owner-pay-label').hidden = !owner;
+      for (const field of fields) {
+        input[field.id] = field.type === 'number' ? field.valueAsNumber : Number(field.value);
+      }
+
+      const rate = calculateAll(input);
+      const job = calculateJob(input, rate);
+      showError('rate-error', rate.error);
+      showError('job-error', !rate.error && job.error);
+      showValues(['costPerHour', 'hourlyRate', 'teamRate', 'annualRevenue'], rate);
+      showValues(['cost', 'priceAtMargin', 'clientPrice'], job);
+      byId('minimum-note').textContent = job.minimumApplied ? 'Minimum job price applied before rounding.' : '';
+
+      showSteps('rate-math', rate.error ? [] : [
+        'Annual billable hours = ' + quantity(input.weeklyHours) + ' x ' + quantity(input.weeks) + ' = ' + quantity(rate.billableHours),
+        'Annual worked hours = ' + quantity(rate.billableHours) + ' / (1 - ' + input.unpaid + '%) = ' + quantity(rate.workedHours),
+        'Annual pay = ' + (owner ? money(rate.annualPay) + ' owner pay target' :
+          quantity(rate.workedHours) + ' worked hours x ' + money(input.wage) + ' = ' + money(rate.annualPay)),
+        'Tax and insurance allowance = ' + money(rate.annualPay) + ' x ' + input.payroll + '% = ' + money(rate.payAllowance),
+        'Annual fixed costs = ' + money(input.monthlyCosts) + ' x 12 = ' + money(rate.annualFixed),
+        'Annual supplies = ' + money(input.hourlySupplies) + ' x ' + quantity(rate.billableHours) + ' = ' + money(rate.annualSupplies),
+        'Annual cost = ' + money(rate.annualPay) + ' + ' + money(rate.payAllowance) + ' + ' +
+          money(rate.annualFixed) + ' + ' + money(rate.annualSupplies) + ' = ' + money(rate.annualCost),
+        'True cost per billable hour = ' + money(rate.annualCost) + ' / ' + quantity(rate.billableHours) + ' = ' + money(rate.costPerHour),
+        'Hourly rate = ' + money(rate.costPerHour) + ' / (1 - ' + input.margin + '%) = ' + money(rate.hourlyRate),
+        'Two-person team rate = ' + money(rate.hourlyRate) + ' x 2 = ' + money(rate.teamRate),
+        'Annual revenue = ' + money(rate.hourlyRate) + ' x ' + quantity(rate.billableHours) + ' = ' + money(rate.annualRevenue)
+      ]);
+
+      showSteps('job-math', job.error ? [] : [
+        'Person-hours = ' + quantity(input.jobHours) + ' hours on site x ' + input.crew + ' cleaners = ' + quantity(job.personHours),
+        'Job cost = (' + quantity(job.personHours) + ' x ' + money(rate.costPerHour) + ') + ' + money(input.jobSupplies) +
+          ' supplies + ' + money(input.travel) + ' travel = ' + money(job.cost),
+        'Price at margin = ' + money(job.cost) + ' / (1 - ' + input.margin + '%) = ' + money(job.priceAtMargin),
+        'Take the higher of ' + money(job.priceAtMargin) + ' and the ' + money(input.minimum) +
+          ' minimum. Round up to a multiple of $' + input.roundStep + ' for a client price of ' + money(job.clientPrice) + '.'
+      ]);
+
+      summary = generateSummary(rate, job);
+      copyButton.disabled = Boolean(rate.error);
+      byId('copy-status').textContent = '';
+      byId('summary-fallback').hidden = true;
+    }
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        byId('copy-status').textContent = 'Summary copied.';
+      } catch {
+        const area = byId('summary-text');
+        byId('summary-fallback').hidden = false;
+        area.value = summary;
+        area.focus();
+        area.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) {
+          copyButton.focus();
+          byId('summary-fallback').hidden = true;
+        }
+        byId('copy-status').textContent = copied ? 'Summary copied.' : 'Copy the selected summary text.';
+      }
+    });
+
+    modeField.addEventListener('change', update);
+    for (const field of fields) field.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>
