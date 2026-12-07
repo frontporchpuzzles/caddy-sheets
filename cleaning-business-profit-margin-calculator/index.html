@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleaning Business Profit Margin and Markup Calculator | Caddy Sheets</title>
+  <meta name="description" content="Calculate the profit margin and markup on a cleaning job. Build a quote from your own labor and costs, then check how much of the selling price is profit.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/cleaning-business-profit-margin-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Cleaning Business Profit Margin and Markup Calculator | Caddy Sheets">
+  <meta property="og:description" content="Calculate the profit margin and markup on a cleaning job. Build a quote from your own labor and costs, then check how much of the selling price is profit.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/cleaning-business-profit-margin-calculator/">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid select { width: 100%; min-width: 0; }
+    .cta-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--gray-800);
+      border-bottom: 2px solid var(--gold); padding-bottom: 8px; }
+    .result-value { overflow-wrap: anywhere; }
+    .copy-fallback { position: fixed; left: -10000px; top: 0; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .result-card { padding: 10px 6px; }
+      .result-value { font-size: 1.2rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cleaning Business Profit Margin and Markup Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/cleaning-business-profit-margin-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Calculate the profit margin and markup on a cleaning job. Build a quote from your own labor and costs, then check how much of the selling price is profit."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is profit margin on a cleaning job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Profit margin is the share of the price you keep after subtracting the costs you entered. Divide profit by the selling price. For example, if a $125 job costs you $100, the $25 difference is 20% of the price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert between margin and markup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Markup divides the profit by cost, not price. For an example $100 cost and $125 price, $25 profit is a 25% markup and a 20% margin. Treat the percentages as decimals: margin = markup / (1 + markup), and markup = margin / (1 - margin)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What to put in job cost",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Count each cleaner's paid time on the job. For example, two people working two hours each is four person-hours. Multiply those hours by the hourly wage, then add payroll and overhead on top of wage. Add supplies and vehicle costs for the trip. If you do the cleaning yourself, put a labor cost on your time instead of treating it as free."
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-HYVMDYVLX8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-HYVMDYVLX8', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: '/caddy-sheets/'
+    });
+  </script>
+  <script defer src="../analytics.js" data-calc="cleaning-business-profit-margin-calculator"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Cleaning business profit margin</nav>
+      <h1>Cleaning Business Profit Margin and Markup Calculator</h1>
+      <p class="tagline">Price a cleaning job at your target margin and convert between margin and markup.</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+      <p class="hint">Filled values are examples. Replace them with your own.</p>
+      <section class="input-group" aria-labelledby="group-1">
+        <h3 id="group-1">1. Job and price check</h3>
+        <p class="hint">Use the same job for the cost and the current or proposed price.</p>
+        <div class="grid grid-2">
+          <label>Total person-hours<input type="number" id="hours" inputmode="decimal" min="0" step="0.1" value="4"></label>
+          <label>Other job costs ($)<input type="number" id="extraCost" inputmode="decimal" min="0" step="0.1" value="0"></label>
+          <label>Current or proposed job price ($)<input type="number" id="existingPrice" inputmode="decimal" min="0" step="0.01" value="150" aria-describedby="existingPrice-hint"><span class="hint" id="existingPrice-hint">Optional. Leave blank if you only want a new quote.</span></label>
+        </div>
+      </section>
+      <section class="input-group" aria-labelledby="group-2">
+        <h3 id="group-2">2. Markup to margin</h3>
+        <p class="hint">This comparison is separate from the quote. The target margin in the next section sets the quote.</p>
+        <div class="grid grid-2">
+          <label>Markup to convert (%)<input type="number" id="compareMarkup" inputmode="decimal" min="0" step="0.01" value="25"></label>
+        </div>
+      </section>
+      <section class="input-group" aria-labelledby="group-3">
+        <h3 id="group-3">3. Crew and costs</h3>
+        <p class="hint">All filled figures are examples. Use your own times, costs and target.</p>
+        <div class="grid grid-2">
+          <label>Crew size<input type="number" id="crew" inputmode="decimal" min="1" max="4" step="1" value="1" aria-describedby="crew-hint"><span class="hint" id="crew-hint">From 1 to 4 cleaners, including you if you are on the job.</span></label>
+          <label>Hourly wage per cleaner ($)<input type="number" id="wage" inputmode="decimal" min="0" step="0.01" value="20" aria-describedby="wage-hint"><span class="hint" id="wage-hint">Wage before payroll and overhead.</span></label>
+          <label>Payroll and overhead on wages (%)<input type="number" id="payrollPercent" inputmode="decimal" min="0" step="0.01" value="15" aria-describedby="payrollPercent-hint"><span class="hint" id="payrollPercent-hint">Enter the share you add to wages for these costs.</span></label>
+          <label>Supplies per job ($)<input type="number" id="supplies" inputmode="decimal" min="0" step="0.1" value="8"></label>
+          <label>Travel per job ($)<input type="number" id="travel" inputmode="decimal" min="0" step="0.1" value="7"></label>
+          <label>Target profit margin (%)<input type="number" id="marginPercent" inputmode="decimal" min="0" max="94.99" step="0.01" value="30" aria-describedby="marginPercent-hint margin-error"><span class="hint" id="marginPercent-hint">Profit as a share of the selling price. Enter a number below 95%.</span></label>
+          <label>Minimum job price ($)<input type="number" id="minimumPrice" inputmode="decimal" min="0" step="0.1" value="0"></label>
+          <label>Round up to nearest ($)<select id="roundStep"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select></label>
+        </div>
+      </section>
+      <section class="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <div class="results-grid" aria-live="polite" aria-atomic="true">
+          <div class="result-card highlight">
+            <span class="result-label">Client price</span>
+            <span class="result-value" id="result-clientPrice" data-result="clientPrice" data-format="money">&#8212;</span>
+            <span class="result-note" id="minimum-note" aria-live="polite"></span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Price at target margin</span>
+            <span class="result-value" id="result-priceAtMargin" data-result="priceAtMargin" data-format="money">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Job cost</span>
+            <span class="result-value" id="result-cost" data-result="cost" data-format="money">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Person-hours</span>
+            <span class="result-value" id="result-personHours" data-result="personHours" data-format="hours">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Estimated crew hours</span>
+            <span class="result-value" id="result-crewHours" data-result="crewHours" data-format="hours">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Profit at final quote</span>
+            <span class="result-value" id="result-quoteProfit" data-result="quoteProfit" data-format="money">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Margin at final quote</span>
+            <span class="result-value" id="result-quoteMargin" data-result="quoteMargin" data-format="pct">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Target margin as markup</span>
+            <span class="result-value" id="result-targetMarkup" data-result="targetMarkup" data-format="pct">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Entered markup as margin</span>
+            <span class="result-value" id="result-convertedMargin" data-result="convertedMargin" data-format="pct">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Profit at current price</span>
+            <span class="result-value" id="result-existingProfit" data-result="existingProfit" data-format="money">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Margin at current price</span>
+            <span class="result-value" id="result-existingMargin" data-result="existingMargin" data-format="pct">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Markup at current price</span>
+            <span class="result-value" id="result-existingMarkup" data-result="existingMarkup" data-format="pct">&#8212;</span>
+          </div>
+        </div>
+        <div class="error-message" id="margin-error" role="alert"></div>
+        <button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+        <span class="hint" id="copy-status" role="status"></span>
+      </section>
+
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <h3 id="cta-heading">Want to compare quoted and actual cleaning time?</h3>
+        <p>The $39 Deep-Clean Walkthrough &amp; Quote Kit adds a room-by-room walkthrough and a client scope sheet with a Not included list. It also has a form for day-of changes and a log to compare estimated and actual hours. Built for Excel and works in Google Sheets.</p>
+        <div class="cta-links">
+          <a class="btn-primary" href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=calculator&amp;utm_campaign=kit" target="_blank" rel="noopener" data-kit-placement="call-to-action">See the kit</a>
+          <a class="cta-secondary" href="../">Free deep clean price calculator</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="content-section" aria-label="Pricing guide">
+      <section>
+        <h2>What is profit margin on a cleaning job?</h2>
+        <p>Profit margin is the share of the price you keep after subtracting the costs you entered. Divide profit by the selling price. For example, if a $125 job costs you $100, the $25 difference is 20% of the price.</p>
+        <p>Use the current price field if a client already has a quote or you want to check a price you picked. It compares that price with the same cost estimate used to build the new quote. If your costs exceed the price, the result shows a loss and a negative margin. A zero sale price has no margin because there is no price to divide by.</p>
+      </section>
+      <section>
+        <h2>How do I convert between margin and markup?</h2>
+        <p>Markup divides the profit by cost, not price. For an example $100 cost and $125 price, $25 profit is a 25% markup and a 20% margin. Treat the percentages as decimals: margin = markup / (1 + markup), and markup = margin / (1 - margin).</p>
+        <p>If you add 30% to a $100 cost, you quote $130. The $30 profit is about 23.08% of that sale. To keep 30% of the price instead, divide $100 by 0.70 and start at $142.86 before rounding. The calculator shows the markup equivalent of your target margin. You can type a separate markup to convert it the other way without changing the job quote.</p>
+      </section>
+      <section>
+        <h2>What to put in job cost</h2>
+        <p>Count each cleaner&#x27;s paid time on the job. For example, two people working two hours each is four person-hours. Multiply those hours by the hourly wage, then add payroll and overhead on top of wage. Add supplies and vehicle costs for the trip. If you do the cleaning yourself, put a labor cost on your time instead of treating it as free.</p>
+        <p>Only put expenses into the other cost field if they are not in the wage allowance or elsewhere in the estimate. The final quote cannot go below your minimum and rounds up to the increment you choose. The resulting margin can be higher than your target, so the calculator shows the margin on that final quote as well.</p>
+      </section>
+      <section>
+        <h2>Compare the estimate with what happened</h2>
+        <p>After the job, enter the time you actually paid for and the amount you actually charged. If the margin dropped, check which line moved. Maybe a second visit was needed, or the crew spent longer on a fridge than the quote allowed. It helps to note what caused the extra time so you know what to change on the next estimate.</p>
+        <p>The result is only for the job and costs you entered. It does not tell you what the whole business earned that month. For that, use the sales and expenses for the same period, including costs that you did not assign to individual jobs. Keep records of discounts and return visits with the job so the price you check is the one you collected.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../cleaning-business-hourly-rate-calculator/">Cleaning business hourly rate</a> &middot; <a href="../house-cleaning-price-per-square-foot-calculator/">House cleaning price per square foot</a> &middot; <a href="../post-construction-cleaning-calculator/">Post-construction cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a> &middot; <a href="../gutter-cleaning-price-calculator/">Gutter cleaning</a> &middot; <a href="../upholstery-cleaning-price-calculator/">Upholstery cleaning</a> &middot; <a href="../dryer-vent-cleaning-price-calculator/">Dryer vent cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+      <p><a href="../guides/">Guides</a> &middot; <a href="../privacy/">Privacy</a></p>
+    </div>
+  </footer>
+  <script src="calc.js"></script>
+  <script>
+    const calcSection = document.querySelector('.calculator-section');
+    const fields = Array.from(calcSection.querySelectorAll('input, select'));
+    const summary = document.getElementById('copy-summary-btn');
+    const status = document.getElementById('copy-status');
+    const resultEls = calcSection.querySelectorAll('[data-result]');
+    let results;
+    function update() {
+      results = calculateAll(Object.fromEntries(fields.map(field => [field.id, field.value])));
+      for (const element of resultEls) {
+        const value = results[element.dataset.result];
+        element.textContent = value === null ? '\u2014' : formatResult(value, element.dataset.format);
+      }
+      document.getElementById('minimum-note').textContent =
+        results.minimumApplied ? 'Minimum job price applied before rounding.' : '';
+      document.getElementById('margin-error').textContent = results.error || '';
+      const invalidField = results.marginError ? 'marginPercent' : results.error ? 'guardFeet' : null;
+      for (const field of fields) if (field.id === 'marginPercent' || field.id === 'guardFeet') {
+        field.setAttribute('aria-invalid', String(field.id === invalidField));
+      }
+      summary.disabled = Boolean(results.error);
+      status.textContent = '';
+    }
+    calcSection.addEventListener('input', update);
+    calcSection.addEventListener('change', update);
+    summary.addEventListener('click', async () => {
+      const text = generateSummary(results);
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Summary copied.';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.className = 'copy-fallback';
+        field.setAttribute('aria-label', 'Summary text');
+        document.body.appendChild(field);
+        try {
+          field.select();
+          status.textContent = document.execCommand('copy') ? 'Summary copied.' : 'Could not copy the summary.';
+        } catch {
+          status.textContent = 'Could not copy the summary.';
+        } finally {
+          field.remove();
+          summary.focus({ preventScroll: true });
+        }
+      }
+    });
+    update();
+  </script>
+</body>
+</html>

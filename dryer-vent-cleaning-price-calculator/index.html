@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dryer Vent Cleaning Price Calculator | Caddy Sheets</title>
+  <meta name="description" content="Price a dryer vent cleaning job from duct length, bends, outlet access and your own costs. Get a per-job quote and see the effective price per foot of duct.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/dryer-vent-cleaning-price-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Dryer Vent Cleaning Price Calculator | Caddy Sheets">
+  <meta property="og:description" content="Price a dryer vent cleaning job from duct length, bends, outlet access and your own costs. Get a per-job quote and see the effective price per foot of duct.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/dryer-vent-cleaning-price-calculator/">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid select { width: 100%; min-width: 0; }
+    .cta-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--gray-800);
+      border-bottom: 2px solid var(--gold); padding-bottom: 8px; }
+    .result-value { overflow-wrap: anywhere; }
+    .copy-fallback { position: fixed; left: -10000px; top: 0; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .result-card { padding: 10px 6px; }
+      .result-value { font-size: 1.2rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Dryer Vent Cleaning Price Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/dryer-vent-cleaning-price-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Price a dryer vent cleaning job from duct length, bends, outlet access and your own costs. Get a per-job quote and see the effective price per foot of duct."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I price a dryer vent cleaning job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the duct length by 10 and multiply it by your cleaning minutes per 10 feet. Add extra time for bends, outlet access and blockage work you have agreed to take on. Count setup, inspection and cleanup once for the visit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does duct length tell me how long the job will take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Length is a starting point. Count bends separately if they add time to your work. A run in a straight line to the outside wall and a run of the same length with several turns may need different estimates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the outlet change the quote?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask where the exhaust ends and what access is available at both ends. A ground-level wall outlet and an outlet above a roofline are different jobs. Use the outlet access field for extra work you can actually perform with the equipment available to you."
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-HYVMDYVLX8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-HYVMDYVLX8', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: '/caddy-sheets/'
+    });
+  </script>
+  <script defer src="../analytics.js" data-calc="dryer-vent-cleaning-price-calculator"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Dryer vent cleaning</nav>
+      <h1>Dryer Vent Cleaning Price Calculator</h1>
+      <p class="tagline">Quote a residential dryer exhaust duct from its length, bends and access.</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+      <p class="hint">Filled values are examples. Replace them with your own.</p>
+      <section class="input-group" aria-labelledby="group-1">
+        <h3 id="group-1">1. Duct length and bends</h3>
+        <p class="hint">Estimate one residential exhaust duct. Count its length once and put the extra time for bends on a separate line.</p>
+        <div class="grid grid-2">
+          <label>Duct length (ft)<input type="number" id="ductFeet" inputmode="decimal" min="0" step="0.1" value="30"></label>
+          <label>Cleaning minutes per 10 ft<input type="number" id="ductMinutes" inputmode="decimal" min="0" step="0.1" value="10"></label>
+          <label>Number of bends<input type="number" id="bends" inputmode="decimal" min="0" step="1" value="2"></label>
+          <label>Extra minutes per bend<input type="number" id="bendMinutes" inputmode="decimal" min="0" step="0.1" value="5"></label>
+        </div>
+      </section>
+      <section class="input-group" aria-labelledby="group-2">
+        <h3 id="group-2">2. Access and setup</h3>
+        <p class="hint">Include only work you can scope and perform. This estimate does not cover repairs or shared duct systems.</p>
+        <div class="grid grid-2">
+          <label>Extra outlet access (person-minutes)<input type="number" id="access" inputmode="decimal" min="0" step="0.1" value="10"></label>
+          <label>Extra blockage work (person-minutes)<input type="number" id="blockage" inputmode="decimal" min="0" step="0.1" value="0"></label>
+          <label>Setup, inspection and cleanup (person-minutes)<input type="number" id="setup" inputmode="decimal" min="0" step="0.1" value="25"></label>
+          <label>Equipment cost per job ($)<input type="number" id="extraCost" inputmode="decimal" min="0" step="0.1" value="0"></label>
+        </div>
+      </section>
+      <section class="input-group" aria-labelledby="group-3">
+        <h3 id="group-3">3. Crew and costs</h3>
+        <p class="hint">All filled figures are examples. Use your own times, costs and target.</p>
+        <div class="grid grid-2">
+          <label>Crew size<input type="number" id="crew" inputmode="decimal" min="1" max="4" step="1" value="1" aria-describedby="crew-hint"><span class="hint" id="crew-hint">From 1 to 4 cleaners, including you if you are on the job.</span></label>
+          <label>Hourly wage per cleaner ($)<input type="number" id="wage" inputmode="decimal" min="0" step="0.01" value="20" aria-describedby="wage-hint"><span class="hint" id="wage-hint">Wage before payroll and overhead.</span></label>
+          <label>Payroll and overhead on wages (%)<input type="number" id="payrollPercent" inputmode="decimal" min="0" step="0.01" value="15" aria-describedby="payrollPercent-hint"><span class="hint" id="payrollPercent-hint">Enter the share you add to wages for these costs.</span></label>
+          <label>Supplies per job ($)<input type="number" id="supplies" inputmode="decimal" min="0" step="0.1" value="8"></label>
+          <label>Travel per job ($)<input type="number" id="travel" inputmode="decimal" min="0" step="0.1" value="7"></label>
+          <label>Target profit margin (%)<input type="number" id="marginPercent" inputmode="decimal" min="0" max="94.99" step="0.01" value="30" aria-describedby="marginPercent-hint margin-error"><span class="hint" id="marginPercent-hint">Profit as a share of the selling price. Enter a number below 95%.</span></label>
+          <label>Minimum job price ($)<input type="number" id="minimumPrice" inputmode="decimal" min="0" step="0.1" value="0"></label>
+          <label>Round up to nearest ($)<select id="roundStep"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select></label>
+        </div>
+      </section>
+      <section class="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <div class="results-grid" aria-live="polite" aria-atomic="true">
+          <div class="result-card highlight">
+            <span class="result-label">Client price</span>
+            <span class="result-value" id="result-clientPrice" data-result="clientPrice" data-format="money">&#8212;</span>
+            <span class="result-note" id="minimum-note" aria-live="polite"></span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Price at target margin</span>
+            <span class="result-value" id="result-priceAtMargin" data-result="priceAtMargin" data-format="money">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Job cost</span>
+            <span class="result-value" id="result-cost" data-result="cost" data-format="money">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Person-hours</span>
+            <span class="result-value" id="result-personHours" data-result="personHours" data-format="hours">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Estimated crew hours</span>
+            <span class="result-value" id="result-crewHours" data-result="crewHours" data-format="hours">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Effective price per foot of duct</span>
+            <span class="result-value" id="result-unitPrice" data-result="unitPrice" data-format="money">&#8212;</span>
+          </div>
+        </div>
+        <div class="error-message" id="margin-error" role="alert"></div>
+        <button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+        <span class="hint" id="copy-status" role="status"></span>
+      </section>
+
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <h3 id="cta-heading">Quoting whole-home deep cleans too?</h3>
+        <p>The $39 Deep-Clean Walkthrough &amp; Quote Kit adds a room-by-room walkthrough and a client scope sheet with a Not included list. It also has a form for day-of changes and a log to compare estimated and actual hours. Built for Excel and works in Google Sheets.</p>
+        <div class="cta-links">
+          <a class="btn-primary" href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=calculator&amp;utm_campaign=kit" target="_blank" rel="noopener" data-kit-placement="call-to-action">See the kit</a>
+          <a class="cta-secondary" href="../">Free deep clean price calculator</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="content-section" aria-label="Pricing guide">
+      <section>
+        <h2>How do I price a dryer vent cleaning job?</h2>
+        <p>Divide the duct length by 10 and multiply it by your cleaning minutes per 10 feet. Add extra time for bends, outlet access and blockage work you have agreed to take on. Count setup, inspection and cleanup once for the visit.</p>
+        <p>Multiply the total person-hours by wage with payroll and overhead. Add travel, supplies and any equipment cost for the job. The quote starts with cost divided by one minus your target margin. For example, $60 in costs at a 25% margin gives $80. If your minimum is $95, that becomes the floor before rounding up to your chosen increment.</p>
+      </section>
+      <section>
+        <h2>Does duct length tell me how long the job will take?</h2>
+        <p>Length is a starting point. Count bends separately if they add time to your work. A run in a straight line to the outside wall and a run of the same length with several turns may need different estimates.</p>
+        <p>Use your measured work time for a comparable duct rather than treating a manufacturer length limit as a cleaning time. When the route is hidden, tell the customer what length and access you assumed. Do not present a guess as a measurement. The effective price per foot divides the whole quote by the length you entered. It includes setup and the trip, so it is not a price list for the next vent.</p>
+      </section>
+      <section>
+        <h2>How does the outlet change the quote?</h2>
+        <p>Ask where the exhaust ends and what access is available at both ends. A ground-level wall outlet and an outlet above a roofline are different jobs. Use the outlet access field for extra work you can actually perform with the equipment available to you.</p>
+        <p>Ask for a picture of the dryer area and the exterior outlet when possible. A stacked unit in a tight closet can change how much time you allow on the appliance side. If you need a second person for that part, count both workers&#x27; time. Add that to setup rather than assuming two people will make the whole visit twice as fast.</p>
+      </section>
+      <section>
+        <h2>Write down where cleaning stops</h2>
+        <p>State which duct you will clean and what you can check after the visit. Keep appliance servicing, duct repairs, outlet replacement and investigating a shared exhaust system separate. A cleaning quote is not an assessment of the installation or a promise to fix a drying problem.</p>
+        <p>If you find a crushed line, an inaccessible outlet or work beyond the agreed blockage allowance, tell the client what you found before proposing any different work. On the invoice or job notes, write down the scope that was actually completed. Keep the duct length, bend count and paid time in your job notes. The next estimate gets easier when you know which part of the last visit took the time. Separate the minutes spent waiting for access from the hands-on work so you can recognize the same delay on a later quote.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../cleaning-business-hourly-rate-calculator/">Cleaning business hourly rate</a> &middot; <a href="../house-cleaning-price-per-square-foot-calculator/">House cleaning price per square foot</a> &middot; <a href="../post-construction-cleaning-calculator/">Post-construction cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a> &middot; <a href="../gutter-cleaning-price-calculator/">Gutter cleaning</a> &middot; <a href="../cleaning-business-profit-margin-calculator/">Cleaning business profit margin</a> &middot; <a href="../upholstery-cleaning-price-calculator/">Upholstery cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
+      <p><a href="../guides/">Guides</a> &middot; <a href="../privacy/">Privacy</a></p>
+    </div>
+  </footer>
+  <script src="calc.js"></script>
+  <script>
+    const calcSection = document.querySelector('.calculator-section');
+    const fields = Array.from(calcSection.querySelectorAll('input, select'));
+    const summary = document.getElementById('copy-summary-btn');
+    const status = document.getElementById('copy-status');
+    const resultEls = calcSection.querySelectorAll('[data-result]');
+    let results;
+    function update() {
+      results = calculateAll(Object.fromEntries(fields.map(field => [field.id, field.value])));
+      for (const element of resultEls) {
+        const value = results[element.dataset.result];
+        element.textContent = value === null ? '\u2014' : formatResult(value, element.dataset.format);
+      }
+      document.getElementById('minimum-note').textContent =
+        results.minimumApplied ? 'Minimum job price applied before rounding.' : '';
+      document.getElementById('margin-error').textContent = results.error || '';
+      const invalidField = results.marginError ? 'marginPercent' : results.error ? 'guardFeet' : null;
+      for (const field of fields) if (field.id === 'marginPercent' || field.id === 'guardFeet') {
+        field.setAttribute('aria-invalid', String(field.id === invalidField));
+      }
+      summary.disabled = Boolean(results.error);
+      status.textContent = '';
+    }
+    calcSection.addEventListener('input', update);
+    calcSection.addEventListener('change', update);
+    summary.addEventListener('click', async () => {
+      const text = generateSummary(results);
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Summary copied.';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.className = 'copy-fallback';
+        field.setAttribute('aria-label', 'Summary text');
+        document.body.appendChild(field);
+        try {
+          field.select();
+          status.textContent = document.execCommand('copy') ? 'Summary copied.' : 'Could not copy the summary.';
+        } catch {
+          status.textContent = 'Could not copy the summary.';
+        } finally {
+          field.remove();
+          summary.focus({ preventScroll: true });
+        }
+      }
+    });
+    update();
+  </script>
+</body>
+</html>
