@@ -129,7 +129,7 @@ function calculateAll(inputs) {
     }
   }
 
-  // Effective hourly revenue
+  // Revenue per person-hour before costs
   const effectiveHourly = clientPrice && personHours > 0 ? clientPrice / personHours : 0;
 
   return {
@@ -201,7 +201,8 @@ function generateSummary(inputs, results) {
     summary += '  Client price: $' + clientPrice.toFixed(2) + (minimumApplied ? ' (minimum applied)' : '') + '\n';
   }
   
-  summary += '  Effective hourly revenue: $' + effectiveHourly.toFixed(2) + ' per person-hour\n';
+  summary += '  Revenue per person-hour: $' + effectiveHourly.toFixed(2) + '\n';
+  summary += "  Quote price divided by person-hours. Costs haven't been subtracted.\n";
 
   return summary;
 }

@@ -94,6 +94,19 @@ main {
   background: var(--white);
 }
 
+.calculator-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 4px 0 16px;
+}
+
+.calculator-jump-links a {
+  color: var(--teal-dark);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .input-group {
   margin-bottom: 24px;
   padding: 20px;
@@ -174,6 +187,16 @@ h3 .hint {
   outline: none;
   border-color: var(--teal);
   box-shadow: 0 0 0 3px rgba(31, 95, 107, 0.15);
+}
+
+#rooms-table .room-count {
+  width: 60px;
+}
+
+.room-card-label,
+.room-remove-text,
+#add-room-mobile {
+  display: none;
 }
 
 .room-minutes {
@@ -257,6 +280,95 @@ h3 .hint {
 .btn-secondary:hover {
   background: var(--teal);
   color: var(--white);
+}
+
+@media screen and (max-width: 600px) {
+  .rooms-table-wrapper {
+    overflow: visible;
+  }
+
+  #rooms-table,
+  #rooms-table tbody {
+    display: block;
+  }
+
+  /* Keep column headers available to screen readers without showing the table header. */
+  #rooms-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #add-room-btn,
+  .room-remove-icon {
+    display: none;
+  }
+
+  #rooms-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 6px 12px;
+    padding: 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background: var(--white);
+  }
+
+  #rooms-table tbody tr + tr {
+    margin-top: 8px;
+  }
+
+  #rooms-table td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .room-card-label {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--gray-700);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  #rooms-table select,
+  #rooms-table .room-count {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 1rem;
+  }
+
+  #rooms-table .room-minutes {
+    align-self: center;
+  }
+
+  .room-remove-text {
+    display: inline;
+  }
+
+  .room-remove .btn-delete {
+    width: auto;
+    min-height: 44px;
+    padding: 0 8px;
+    margin-left: auto;
+    color: var(--teal-dark);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  #add-room-mobile {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+  }
 }
 
 /* Grid */
@@ -454,6 +566,13 @@ h3 .hint {
   color: var(--gray-600);
   margin-top: 4px;
   font-style: italic;
+}
+
+.result-explainer {
+  display: block;
+  margin-top: 6px;
+  color: var(--gray-700);
+  font-size: 0.8125rem;
 }
 
 .result-card .hint {
@@ -676,6 +795,7 @@ h3 .hint {
   .cta-section,
   .site-footer,
   .btn-secondary,
+  .calculator-jump-links,
   #add-room-btn {
     display: none !important;
   }
