@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commercial Kitchen Cleaning Price Calculator | Caddy Sheets</title>
+  <meta name="description" content="Price a restaurant or commercial kitchen deep clean from your own hours and costs. Add floors, equipment, hood surfaces and degreasing, then see the quote.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/commercial-kitchen-cleaning-price-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Commercial Kitchen Cleaning Price Calculator | Caddy Sheets">
+  <meta property="og:description" content="Price a restaurant or commercial kitchen deep clean from your own hours and costs. Add floors, equipment, hood surfaces and degreasing, then see the quote.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/commercial-kitchen-cleaning-price-calculator/">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .crumbs { font-size: 0.875rem; margin-bottom: 12px; }
+    .crumbs a { color: #fff; text-decoration: underline; }
+    .calculator-section > h2 { font-size: 1.25rem; color: var(--teal); margin-bottom: 16px; }
+    .input-group .grid { margin-bottom: 0; }
+    .grid input[type="number"], .grid select { width: 100%; min-width: 0; }
+    .cta-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .cta-secondary { color: var(--teal); font-size: 0.9375rem; text-decoration: underline; }
+    .content-section section > h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--gray-800);
+      border-bottom: 2px solid var(--gold); padding-bottom: 8px; }
+    .result-value { overflow-wrap: anywhere; }
+    .copy-fallback { position: fixed; left: -10000px; top: 0; }
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.4rem; }
+      .input-group { padding: 14px; }
+      .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .result-card { padding: 10px 6px; }
+      .result-value { font-size: 1.2rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Commercial Kitchen Cleaning Price Calculator",
+  "url": "https://frontporchpuzzles.github.io/caddy-sheets/commercial-kitchen-cleaning-price-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Price a restaurant or commercial kitchen deep clean from your own hours and costs. Add floors, equipment, hood surfaces and degreasing, then see the quote."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a commercial kitchen cleaning quote built?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Measure the floor and wall areas in square feet, count the equipment you will degrease and measure the hood exterior in feet. Multiply each by your own time, apply a condition factor to the cleaning minutes, then add extra degreasing and setup. Turn the minutes into hours, add wage with payroll and overhead plus supplies, travel and equipment, and divide the cost by one minus your target margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator price hood duct cleaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It prices reachable surfaces such as the floor, equipment exteriors, hood exterior and filters, walls and splashbacks. The inside of the exhaust duct, fire-suppression work and certification are separate. Rules for that work vary by area, so check them before you quote it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why count equipment separately from floor area?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two kitchens of the same size can have very different amounts of equipment. A fryer, oven, grill or prep table takes time to degrease around, and the openings and legs slow you down. Counting pieces and giving each a measured time keeps the quote tied to the work instead of the floor size alone."
+      }
+    }
+  ]
+}
+  </script>
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-HYVMDYVLX8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-HYVMDYVLX8', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: '/caddy-sheets/'
+    });
+  </script>
+  <script defer src="../analytics.js" data-calc="commercial-kitchen-cleaning-price-calculator"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All calculators</a> / Commercial kitchen cleaning</nav>
+      <h1>Commercial Kitchen Cleaning Price Calculator</h1>
+      <p class="tagline">Build a restaurant kitchen deep clean quote from surfaces, equipment and your own costs.</p>
+      <p class="disclaimer">This calculator has no built-in market rates. Enter your own wage, costs and margin.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator-section" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Calculator</h2>
+      <p class="hint">Filled values are examples. Replace them with your own.</p>
+      <section class="input-group" aria-labelledby="group-1">
+        <h3 id="group-1">1. Kitchen surfaces</h3>
+        <p class="hint">Count surfaces once. Hood exterior means the canopy and filters you can reach, not the duct inside.</p>
+        <div class="grid grid-2">
+          <label>Floor area (sq ft)<input type="number" id="floorFeet" inputmode="decimal" min="0" step="1" value="600"></label>
+          <label>Minutes per 100 sq ft of floor<input type="number" id="floorMinutes" inputmode="decimal" min="0" step="0.1" value="12"></label>
+          <label>Equipment pieces to degrease<input type="number" id="equipmentCount" inputmode="decimal" min="0" step="1" value="6"></label>
+          <label>Minutes per equipment piece<input type="number" id="equipmentMinutes" inputmode="decimal" min="0" step="0.1" value="10"></label>
+          <label>Hood exterior and filters (ft)<input type="number" id="hoodFeet" inputmode="decimal" min="0" step="0.1" value="10"></label>
+          <label>Minutes per ft of hood<input type="number" id="hoodMinutes" inputmode="decimal" min="0" step="0.1" value="4"></label>
+          <label>Wall and splashback area (sq ft)<input type="number" id="wallFeet" inputmode="decimal" min="0" step="1" value="100"></label>
+          <label>Minutes per 100 sq ft of wall<input type="number" id="wallMinutes" inputmode="decimal" min="0" step="0.1" value="15"></label>
+          <label>Soil condition<select id="condition"><option value="Light">Light</option><option value="Normal" selected>Normal</option><option value="Heavy">Heavy</option></select><span class="hint">Example factors: Light 0.85, Normal 1.0, Heavy 1.4. These scale cleaning time only.</span></label>
+        </div>
+      </section>
+      <section class="input-group" aria-labelledby="group-2">
+        <h3 id="group-2">2. Degreasing, setup and extras</h3>
+        <p class="hint">Use extra degreasing when the condition setting does not cover the buildup you found.</p>
+        <div class="grid grid-2">
+          <label>Extra degreasing (person-minutes)<input type="number" id="extraDegrease" inputmode="decimal" min="0" step="1" value="0"></label>
+          <label>Setup, inspection and cleanup (person-minutes)<input type="number" id="setup" inputmode="decimal" min="0" step="0.1" value="25"></label>
+          <label>Equipment and consumables per job ($)<input type="number" id="extraCost" inputmode="decimal" min="0" step="0.1" value="0"></label>
+        </div>
+      </section>
+      <section class="input-group" aria-labelledby="group-3">
+        <h3 id="group-3">3. Crew and costs</h3>
+        <p class="hint">All filled figures are examples. Use your own times, costs and target.</p>
+        <div class="grid grid-2">
+          <label>Crew size<input type="number" id="crew" inputmode="decimal" min="1" max="4" step="1" value="1" aria-describedby="crew-hint"><span class="hint" id="crew-hint">From 1 to 4 cleaners, including you if you are on the job.</span></label>
+          <label>Hourly wage per cleaner ($)<input type="number" id="wage" inputmode="decimal" min="0" step="0.01" value="20" aria-describedby="wage-hint"><span class="hint" id="wage-hint">Wage before payroll and overhead.</span></label>
+          <label>Payroll and overhead on wages (%)<input type="number" id="payrollPercent" inputmode="decimal" min="0" step="0.01" value="15" aria-describedby="payrollPercent-hint"><span class="hint" id="payrollPercent-hint">Enter the share you add to wages for these costs.</span></label>
+          <label>Supplies per job ($)<input type="number" id="supplies" inputmode="decimal" min="0" step="0.1" value="15"></label>
+          <label>Travel per job ($)<input type="number" id="travel" inputmode="decimal" min="0" step="0.1" value="10"></label>
+          <label>Target profit margin (%)<input type="number" id="marginPercent" inputmode="decimal" min="0" max="94.99" step="0.01" value="30" aria-describedby="marginPercent-hint margin-error"><span class="hint" id="marginPercent-hint">Profit as a share of the selling price. Enter a number below 95%.</span></label>
+          <label>Minimum job price ($)<input type="number" id="minimumPrice" inputmode="decimal" min="0" step="0.1" value="0"></label>
+          <label>Round up to nearest ($)<select id="roundStep"><option value="1">$1</option><option value="5" selected>$5</option><option value="10">$10</option></select></label>
+        </div>
+      </section>
+      <section class="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <div class="results-grid" aria-live="polite" aria-atomic="true">
+          <div class="result-card highlight">
+            <span class="result-label">Client price</span>
+            <span class="result-value" id="result-clientPrice" data-result="clientPrice" data-format="money">&#8212;</span>
+            <span class="result-note" id="minimum-note" aria-live="polite"></span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Price at target margin</span>
+            <span class="result-value" id="result-priceAtMargin" data-result="priceAtMargin" data-format="money">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Job cost</span>
+            <span class="result-value" id="result-cost" data-result="cost" data-format="money">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Person-hours</span>
+            <span class="result-value" id="result-personHours" data-result="personHours" data-format="hours">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Estimated crew hours</span>
+            <span class="result-value" id="result-crewHours" data-result="crewHours" data-format="hours">&#8212;</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Effective price per sq ft</span>
+            <span class="result-value" id="result-unitPrice" data-result="unitPrice" data-format="money">&#8212;</span>
+          </div>
+        </div>
+        <div class="error-message" id="margin-error" role="alert"></div>
+        <button type="button" id="copy-summary-btn" class="btn-secondary">Copy summary</button>
+        <span class="hint" id="copy-status" role="status"></span>
+      </section>
+
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <h3 id="cta-heading">Also quoting office and recurring contract cleans?</h3>
+        <p>The workbook pulls your checked tasks into a client scope with exclusions. Record approval before you do extra work, then compare quoted hours with actual hours after the job. Built for desktop Excel for Windows. Pricing and the two Client tabs were also tested in Google Sheets.</p>
+        <div class="cta-links">
+          <a class="btn-primary" href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=calculator&amp;utm_campaign=kit" target="_blank" rel="noopener" data-kit-placement="call-to-action">See the quote kit on Gumroad ($39 USD)</a>
+          <a class="cta-secondary" href="../">Free deep clean price calculator</a>
+        </div>
+        <p class="starter-offer">Want this as a spreadsheet? Get the <a href="https://puzzlefront.gumroad.com/l/cleaning-quote-starter-sheet?utm_source=caddysheets&amp;utm_medium=calculator&amp;utm_campaign=starter" target="_blank" rel="noopener" data-kit-placement="starter-offer">free Starter Sheet</a> (enter $0).</p>
+      </section>
+    </section>
+
+    <section class="content-section" aria-label="Pricing guide">
+      <section>
+        <h2>How the commercial kitchen price is built</h2>
+        <p>Start with the surfaces you will clean. Floor area is divided by 100 and multiplied by your minutes per 100 square feet. Each piece of cooking equipment gets a count and a time. Hood exterior and filters are measured in feet. Walls and splashbacks use their own area and minutes. Condition scales that cleaning time. Extra degreasing and setup are added once per job.</p>
+        <p>Person-hours is total minutes divided by 60. Cost is person-hours x wage x (1 + payroll and overhead %) + supplies + travel + equipment and consumables. Price at margin is cost divided by one minus the margin as a decimal. The quote is the higher of that and your minimum, rounded up. Effective price per square foot is the quote divided by floor area.</p>
+        <p>Example only: 600 sq ft of floor at 12 minutes per 100 is 72 minutes. Six pieces of equipment at 10 minutes each add 60. Ten feet of hood at 4 minutes a foot adds 40, and 100 sq ft of wall at 15 minutes per 100 adds 15. With 25 minutes of setup the total is 212 minutes, or 3.53 person-hours. At $20 an hour with 15% overhead that is $81.27 of labor. Supplies and travel bring the cost to $106.27. At a 30% margin the price is $151.81, which rounds up to $155.</p>
+      </section>
+      <section>
+        <h2>Time comes from grease, equipment and edges</h2>
+        <p>Kitchen grease collects on vertical surfaces, beside fryers and under hoods. Count the equipment you will actually degrease and give each a time you have measured. A hood exterior with filters is not the same work as the duct inside it. Walls, splashbacks and the floor edge take longer than open floor because you work around equipment and legs.</p>
+        <p>Heavy condition and extra degreasing are there for a first visit or a kitchen that has gone a long time between cleans. Change the example factors to match your own jobs. If one piece of equipment always takes longer, give that piece its own extra minutes in the extra degreasing field rather than lifting the time for the whole room.</p>
+      </section>
+      <section>
+        <h2>What this calculator does not quote</h2>
+        <p>This page prices reachable kitchen surfaces: floors, equipment exteriors, hood exterior and filters, walls and splashbacks. It does not price the inside of the exhaust duct, fire-suppression work, certification, repairs or pest control. Exhaust duct and fire-suppression work are usually covered by fire codes and insurer requirements.</p>
+        <p>Where that work applies, quote it as a separate line with someone qualified to do it. Check the rules for your area before you promise a service you are not set up to perform.</p>
+      </section>
+      <section>
+        <h2>Quote the scope and the visit window</h2>
+        <p>Write down the rooms and equipment included, the condition you priced, and what is excluded. Commercial kitchens often need an after-hours or closed-kitchen window. That changes your start time and crew planning, not the cleaning minutes, so put it in the agreement. Ask who shuts down gas or power, who clears the floor, and where you can get water and dispose of waste.</p>
+        <p>Set a minimum for small jobs. After the visit, record actual hours by area so the next quote starts from your own numbers. For recurring office or contract cleaning, use the <a href="../office-cleaning-bid-calculator/">office cleaning bid calculator</a> to build the monthly price separately.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>More free calculators: <a href="../">Deep-clean pricing</a> &middot; <a href="../airbnb-turnover-cleaning-calculator/">Airbnb turnover cleaning</a> &middot; <a href="../carpet-cleaning-price-calculator/">Carpet cleaning</a> &middot; <a href="../office-cleaning-bid-calculator/">Office cleaning bids</a> &middot; <a href="../pressure-washing-price-calculator/">Pressure washing</a> &middot; <a href="../recurring-house-cleaning-price-calculator/">Recurring house cleaning</a> &middot; <a href="../window-cleaning-price-calculator/">Window cleaning</a> &middot; <a href="../cleaning-business-hourly-rate-calculator/">Cleaning business hourly rate</a> &middot; <a href="../house-cleaning-price-per-square-foot-calculator/">House cleaning price per square foot</a> &middot; <a href="../post-construction-cleaning-calculator/">Post-construction cleaning</a> &middot; <a href="../gutter-cleaning-price-calculator/">Gutter cleaning</a> &middot; <a href="../cleaning-business-profit-margin-calculator/">Cleaning business profit margin</a> &middot; <a href="../upholstery-cleaning-price-calculator/">Upholstery cleaning</a> &middot; <a href="../dryer-vent-cleaning-price-calculator/">Dryer vent cleaning</a> &middot; <a href="../tile-and-grout-cleaning-price-calculator/">Tile and grout cleaning</a> &middot; <a href="../commercial-kitchen-cleaning-price-calculator/">Commercial kitchen cleaning</a></p>
+      <p>Free tool by Caddy Sheets. Not financial or legal advice.</p>
+      <p><a href="mailto:caddysheets@googlegroups.com">caddysheets@googlegroups.com</a></p>
+      <p><a href="../guides/">Guides</a> &middot; <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a></p>
+    </div>
+  </footer>
+  <script src="calc.js"></script>
+  <script>
+    const calcSection = document.querySelector('.calculator-section');
+    const fields = Array.from(calcSection.querySelectorAll('input, select'));
+    const summary = document.getElementById('copy-summary-btn');
+    const status = document.getElementById('copy-status');
+    const resultEls = calcSection.querySelectorAll('[data-result]');
+    let results;
+    function update() {
+      results = calculateAll(Object.fromEntries(fields.map(field => [field.id, field.value])));
+      for (const element of resultEls) {
+        const value = results[element.dataset.result];
+        element.textContent = value === null ? '\u2014' : formatResult(value, element.dataset.format);
+      }
+      document.getElementById('minimum-note').textContent =
+        results.minimumApplied ? 'Minimum job price applied before rounding.' : '';
+      document.getElementById('margin-error').textContent = results.error || '';
+      for (const field of fields) if (field.id === 'marginPercent') {
+        field.setAttribute('aria-invalid', String(Boolean(results.marginError)));
+      }
+      summary.disabled = Boolean(results.error);
+      status.textContent = '';
+    }
+    calcSection.addEventListener('input', update);
+    calcSection.addEventListener('change', update);
+    summary.addEventListener('click', async () => {
+      const text = generateSummary(results);
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Summary copied.';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.className = 'copy-fallback';
+        field.setAttribute('aria-label', 'Summary text');
+        document.body.appendChild(field);
+        try {
+          field.select();
+          status.textContent = document.execCommand('copy') ? 'Summary copied.' : 'Could not copy the summary.';
+        } catch {
+          status.textContent = 'Could not copy the summary.';
+        } finally {
+          field.remove();
+          summary.focus({ preventScroll: true });
+        }
+      }
+    });
+    update();
+  </script>
+</body>
+</html>
