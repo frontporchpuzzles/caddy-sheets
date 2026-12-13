@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Move-Out Cleaning Quote Template for Excel | Caddy Sheets</title>
+  <meta name="description" content="An Excel kit for cleaners working alone or with one or two others. Price a move-out clean, print a client quote with exclusions, and print a change approval the client signs. $39.">
+  <link rel="canonical" href="https://frontporchpuzzles.github.io/caddy-sheets/move-out-cleaning-quote-template/">
+  <meta property="og:title" content="Move-Out Cleaning Quote Template for Excel | Caddy Sheets">
+  <meta property="og:description" content="Price the job, print the client quote, get the add-on signed. Excel kit for 1 to 3 person cleaning crews.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontporchpuzzles.github.io/caddy-sheets/move-out-cleaning-quote-template/">
+  <meta property="og:image" content="https://frontporchpuzzles.github.io/caddy-sheets/move-out-cleaning-quote-template/img/change-approval-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M8 17l5.5 5.5L24 11' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --teal: #1f5f6b; --teal-dark: #184c56; --gold: #f0aa1e; --ink: #202124; --muted: #5f6368; --line: #dadce0; --soft: #f1f6f6; }
+    html { font-size: 16px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.55; color: var(--ink); padding-bottom: 76px; }
+    .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+    .top { background: var(--teal); color: #fff; padding: 10px 0; font-weight: 600; font-size: 0.9375rem; }
+    .tag { display: none; }
+    @media (min-width: 700px) { .tag { display: inline; } }
+    .top a { color: #fff; text-decoration: none; }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 20px 0 8px; color: var(--teal-dark); }
+    .lead { font-size: 1rem; margin-bottom: 14px; }
+    h2 { font-size: 1.3125rem; line-height: 1.25; color: var(--teal); margin: 34px 0 8px; }
+    p { margin-bottom: 10px; }
+    figure { margin: 12px 0 6px; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+    figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 6px; }
+    figcaption a { color: var(--teal); }
+    .hero-fig { max-width: 520px; }
+    @media (min-width: 700px) { .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; } .hero-grid .buy { margin-top: 12px; } .hero-fig { max-width: none; } }
+    .buy { background: var(--soft); border: 1px solid #c7dede; border-radius: 8px; padding: 14px 16px; margin: 16px 0; }
+    .buy .price { font-size: 1.5rem; font-weight: 700; color: var(--teal-dark); }
+    .buy .price span { font-size: 0.9375rem; font-weight: 400; color: var(--muted); }
+    .btn { display: inline-block; background: var(--gold); color: #2a1e00; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 6px; font-size: 1.0625rem; margin: 8px 0 6px; }
+    .btn:hover { background: #e19d12; }
+    .small { font-size: 0.875rem; color: var(--muted); }
+    ul.plain { margin: 6px 0 10px 20px; }
+    ul.plain li { margin-bottom: 4px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; margin: 8px 0 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { width: 34%; font-weight: 600; }
+    .fact { border-left: 4px solid var(--gold); padding: 6px 12px; margin: 10px 0; background: #fffaf0; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 5; }
+    .bar .btn { margin: 0; padding: 10px 18px; }
+    footer { margin-top: 40px; padding: 18px 0 24px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
+    footer a { color: var(--teal); }
+    @media (min-width: 700px) { h1 { font-size: 2.125rem; } .bar { display: none; } body { padding-bottom: 0; } }
+  </style>
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-HYVMDYVLX8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-HYVMDYVLX8', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: '/caddy-sheets/'
+    });
+  </script>
+  <script defer src="../analytics.js"></script>
+</head>
+<body>
+  <div class="top"><div class="wrap"><a href="../">Caddy Sheets</a> <span class="tag">&middot; spreadsheets for small cleaning crews</span></div></div>
+
+  <main class="wrap">
+    <h1>Move-out cleaning quote template, in Excel</h1>
+    <p class="lead">For cleaners working alone or with one or two others. Walk the home, price the job, print a quote that says what is and isn't included, and print a change approval the client signs when they add something on the day.</p>
+
+    <div class="hero-grid">
+    <figure class="hero-fig">
+      <a href="img/change-approval-full.png"><img src="img/change-approval-hero.png" width="900" height="911" alt="Client Change Approval page printed from Excel: original quoted price $710, approved add-ons $30, revised total $740, with name, time, date, crew member and client signature lines"></a>
+      <figcaption>The Client Change Approval page, printed from the kit. $710 quoted, $30 added for the inside oven, $740 revised, and a line for the client to sign. Invented example job. <a href="img/change-approval-full.png">See the whole page</a>.</figcaption>
+    </figure>
+
+    <div class="buy" id="buy">
+      <p class="price">$39 <span>US, one time</span></p>
+      <p>One ZIP: the Excel workbook and a 3-page Quick Start PDF. Checkout and download are on Gumroad.</p>
+      <a class="btn" data-kit-placement="landing-top" href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=landing&amp;utm_campaign=kit">Buy the kit, $39</a>
+      <p class="small">Gumroad may show the price in your local currency. It is sold through our Gumroad store, which is named Dial and Pencil because that is where our printable puzzles live. Refunds: 30 days, no questions asked. Email <a href="mailto:caddysheets@googlegroups.com">caddysheets@googlegroups.com</a> and we'll send your money back.</p>
+    </div>
+
+    </div>
+
+    <h2>The quote your client gets</h2>
+    <p>Rooms and their condition, what is done in each, a Not included list you can edit, the price, a deposit and a signature line. It prints on one page.</p>
+    <figure>
+      <a href="img/client-quote-full.png"><img src="img/client-quote.png" width="1100" loading="lazy" height="1378" alt="Client Quote page for a move-out clean: quoted price $710, deposit $177.50, eight rooms with condition and what is included, a Not included list, and a signature and date line"></a>
+      <figcaption>The Client Quote page, printed from the kit. The gray bar marks blank room rows we left out of this picture. <a href="img/client-quote-full.png">See it with the blank rows</a>.</figcaption>
+    </figure>
+
+    <h2>When the client asks for more on the day</h2>
+    <p>The client asks about the oven while you're standing in the kitchen. On the Change Approval tab you pick the task and the room. The kit prices it at your margin and adds the crew minutes: $30 and 24 more clock minutes for the inside oven in the example. The client says yes, you enter their name or initials and the time, and you print the page at the top of this one. The revised total is on it, and the cost to you is not.</p>
+
+    <h2>Your side, never printed</h2>
+    <p>The Walkthrough tab turns rooms, sizes, conditions and the tasks you tick into person-hours. The Quote tab adds your wages, supplies and travel, then applies your target margin and a minimum job price. The example job comes to 17.7 paid person-hours, $423.41 cost, $710 to the client and a 40.4% margin.</p>
+    <figure>
+      <img src="img/your-side.png" width="900" height="882" loading="lazy" alt="Quote tab, Your numbers: total cost to you $423.41, target margin 40.0 percent, client price $710.00, left after your costs $286.59, margin at the client price 40.4 percent">
+      <figcaption>The Quote tab for the same job. This is your view. The client never sees it.</figcaption>
+    </figure>
+
+    <h2>After the job: estimate vs actual</h2>
+    <p>Log the hours you quoted and the hours it took. In the example the job was quoted at 18.5 person-hours with the oven and took 19.5. The sheet shows +1 hour, 5.4% over, $37.95 earned per person-hour, and tells you to consider raising your time table by about 5%.</p>
+    <figure>
+      <img src="img/estimate-vs-actual.png" width="1300" height="356" loading="lazy" alt="Estimate vs Actual tab: one job logged, 18.5 quoted person-hours, 19.5 actual, variance 5.4 percent, $37.95 per person-hour">
+      <figcaption>The Estimate vs Actual tab. We typed the logged job in from the example. The summary is the kit's own. <a href="img/estimate-vs-actual-full.png">See the whole tab</a>.</figcaption>
+    </figure>
+
+    <h2>What you need</h2>
+    <table>
+      <tr><th>Opens in</th><td>Excel for Windows (desktop). We tested it there and recalculated every formula.</td></tr>
+      <tr><th>Google Sheets</th><td>Upload the file and choose Save as Google Sheets. The pricing and both Client tabs work and each prints on one page (File &gt; Print &gt; Current sheet). Sheets drops the cell locks, so leave the gray cells alone.</td></tr>
+      <tr><th>Not tested</th><td>Excel for Mac and Excel on the web.</td></tr>
+      <tr><th>No macros</th><td>Ordinary formulas only. Nothing to enable.</td></tr>
+    </table>
+
+    <h2>What's in the ZIP</h2>
+    <ul class="plain">
+      <li><strong>Deep-Clean-Quote-Kit.xlsx</strong>. Open the Start Here tab first, then My Rates. The tabs are Start Here, My Rates, Walkthrough, Quote, Change Approval, Estimate vs Actual, a finished move-out example, and the two client pages.</li>
+      <li><strong>Quick-Start.pdf</strong>, three pages on setting it up for your crew.</li>
+    </ul>
+    <p>My Rates ships with example wages, costs and minutes so you can see it work. Replace them with your own. There are no market rates in it.</p>
+
+    <h2>Who can use it</h2>
+    <p>One cleaning business, including the people who work for it. Please don't resell or share the file.</p>
+
+    <div class="buy">
+      <p class="price">$39 <span>US, one time</span></p>
+      <a class="btn" data-kit-placement="landing-bottom" href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=landing&amp;utm_campaign=kit">Buy the kit, $39</a>
+      <p class="small">30-day refund, no questions asked. Want to try the arithmetic first? The <a href="../">free calculator</a> prices a job from your hours and costs, and the <a href="https://puzzlefront.gumroad.com/l/cleaning-quote-starter-sheet?utm_source=caddysheets&amp;utm_medium=landing&amp;utm_campaign=starter" data-kit-placement="landing-starter">free Starter Sheet</a> has a printable scope.</p>
+    </div>
+
+    <h2>What it doesn't do</h2>
+    <p>It doesn't schedule jobs, take payments or send messages. It isn't legal, tax or insurance advice, and the Not included wording is a starting point you should adapt. It does the arithmetic on the numbers you enter and can't promise a profit. Every figure on this page comes from an invented example job.</p>
+    <p>The workbook and guide were made with AI assistance. The calculations were checked against worked examples.</p>
+  </main>
+
+  <div class="bar"><span><strong>$39</strong> US &middot; Excel kit</span><a class="btn" data-kit-placement="landing-bar" href="https://puzzlefront.gumroad.com/l/deep-clean-quote-kit?utm_source=caddysheets&amp;utm_medium=landing&amp;utm_campaign=kit">Buy on Gumroad</a></div>
+
+  <script>
+    // An ad click arrives with utm_* in the URL. Pass them to every Gumroad link so the order carries the campaign.
+    (function () {
+      var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { if (q.get(k)) keep.set(k, q.get(k)); });
+      if (!keep.toString()) return;
+      document.querySelectorAll('a[href^="https://puzzlefront.gumroad.com/"]').forEach(function (a) {
+        var u = new URL(a.href);
+        keep.forEach(function (v, k) { u.searchParams.set(k, v); });
+        a.href = u.toString();
+      });
+    })();
+  </script>
+  <footer>
+    <div class="wrap">
+      <p>Caddy Sheets. Not financial or legal advice. <a href="mailto:caddysheets@googlegroups.com">caddysheets@googlegroups.com</a></p>
+      <p><a href="../">Free calculators</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+
+
